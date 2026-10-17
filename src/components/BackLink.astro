@@ -1,0 +1,38 @@
+---
+// "« Back to home": a small text link just under the nav on every page except the homepage.
+// It sits on the same dark background as each page's opening section.
+import Chevron from './Chevron.astro';
+---
+<div class="back">
+  <div class="wrap">
+    <a href="/"><Chevron class="flip" /> Back to home</a>
+  </div>
+</div>
+
+<style>
+  .back {
+    padding-top: calc(var(--nav-height) + var(--space-xs));
+    background: var(--field-black);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  a :global(.chevron) {
+    color: var(--bumper-yellow);
+  }
+  a :global(.flip) {
+    transform: scaleX(-1);
+  }
+</style>

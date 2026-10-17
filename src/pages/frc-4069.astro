@@ -1,0 +1,417 @@
+---
+// FRC 4069 page. Text lives in src/data/frc.json; the robot list comes from src/data/story.json.
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Chevron from '../components/Chevron.astro';
+import Build from '../components/Build.astro';
+import frc from '../data/frc.json';
+import story from '../data/story.json';
+
+const { intro, season, competition, robots, join } = frc;
+// One entry per robot, in order, marking the seasons that reached the FIRST Championship.
+const robotList: { year: string; name: string; champs: boolean; qualified: boolean }[] = [];
+for (const s of story.stops) {
+  if (!s.robot) continue;
+  const existing = robotList.find((r) => r.name === s.robot);
+  if (existing) {
+    existing.champs ||= !!s.champs;
+    existing.qualified ||= !!s.qualified;
+  } else robotList.push({ year: s.year, name: s.robot, champs: !!s.champs, qualified: !!s.qualified });
+}
+---
+<Base title="FRC 4069" description={intro.body}>
+  <!-- Intro -->
+  <section class="intro" aria-labelledby="frc-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="lockup" aria-hidden="true"><Chevron /><span>4069</span></p>
+        <h1 id="frc-title">{intro.heading}</h1>
+        <p class="lead">{intro.body}</p>
+        <dl class="facts">
+          {intro.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="note">{intro.factsNote}</p>
+      </div>
+      <figure class="natural">
+        <Photo photo={intro.photo} sizes="(min-width: 60rem) 40vw, 100vw" widths={[480, 800, 1200, 1545]} priority />
+        <figcaption>{intro.photo.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2026 season -->
+  <section class="season on-paper" aria-labelledby="season-title">
+    <div class="wrap two-col reverse">
+      <figure class="natural" data-reveal>
+        <Photo photo={season.photo} sizes="(min-width: 60rem) 34vw, 100vw" widths={[480, 800, 1200]} />
+        <figcaption>{season.photo.caption}</figcaption>
+      </figure>
+      <div data-reveal>
+          <p class="detail">2026 season · FRC game: REBUILT</p>
+        <h2 id="season-title" class="robot-name">{season.heading}</h2>
+        <p class="lead">{season.body}</p>
+        <ol class="events">
+          {season.events.map((e) => (
+            <li>
+              <p class="event-name">{e.name}</p>
+              <p class="event-place">{e.place}</p>
+              <ul>{e.awards.map((a) => <li>{a}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- At competition -->
+  <section class="competition" aria-labelledby="comp-title">
+    <div class="wrap">
+      <header data-reveal>
+        <h2 id="comp-title">{competition.heading}</h2>
+        <p class="lead">{competition.body}</p>
+        <p class="lead wins">{competition.wins}</p>
+      </header>
+      <div class="pair">
+        {competition.photos.map((ph, i) => (
+          <figure data-reveal style={`--reveal-delay: ${i * 120}ms`}>
+            <Photo photo={ph} sizes="(min-width: 48rem) 45vw, 100vw" widths={[480, 800, 1200]} />
+            <figcaption>{ph.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Every robot -->
+  <section class="robots on-paper" aria-labelledby="robots-title">
+    <div class="wrap">
+      <header data-reveal>
+        <h2 id="robots-title">{robots.heading}</h2>
+        <p class="lead">{robots.body}</p>
+      </header>
+      <ol class="robot-grid" data-reveal>
+        {robotList.map((r) => (
+          <li class:list={{ champs: r.champs }}>
+            <span class="r-year">{r.year}</span>
+            <span class="r-name">{r.name}</span>
+            {r.champs && <span class="r-champs">FIRST Championship</span>}
+            {!r.champs && r.qualified && <span class="r-champs r-qualified">Qualified, didn't attend</span>}
+          </li>
+        ))}
+      </ol>
+      <a class="text-link" href={robots.href}>{robots.cta} <Chevron /></a>
+    </div>
+  </section>
+
+  <!-- The roles (shared with the homepage) -->
+  <Build />
+
+  <!-- Join -->
+  <section class="join on-paper" aria-labelledby="join-title">
+    <div class="wrap">
+      <h2 id="join-title">{join.heading}</h2>
+      <p class="lead">{join.body}</p>
+      <a class="btn btn-primary" href={join.href}>{join.cta} <Chevron /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section {
+    padding-block: var(--space-2xl);
+  }
+  .intro,
+  .competition {
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .intro {
+    padding-top: var(--space-l);
+  }
+  .on-paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  h1,
+  h2 {
+    max-width: 18ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .lead {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .intro .lead,
+  .competition .lead {
+    color: var(--text-dark);
+  }
+  .on-paper .lead {
+    color: var(--text-paper);
+  }
+
+  /* Two columns: text + a photo at its natural shape (nothing cropped) */
+  .two-col {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: center;
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .intro figcaption,
+  .competition figcaption {
+    color: var(--fog);
+  }
+  .on-paper figcaption {
+    color: var(--text-paper);
+  }
+  @media (min-width: 60rem) {
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .two-col.reverse {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .natural {
+      display: table;
+    }
+    .natural figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    .natural :global(img) {
+      width: auto;
+      max-width: 42vw;
+      height: min(34rem, 66vh);
+      object-fit: contain;
+    }
+  }
+
+  /* Brand lockup, same as the homepage hero but smaller */
+  .lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    margin: 0 0 var(--space-m);
+    font-family: var(--font-brand);
+    font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+    line-height: 1;
+  }
+  .lockup :global(.chevron) {
+    color: var(--bumper-yellow);
+  }
+  .lockup :global(.chevron-glyph) {
+    height: 0.725em;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    max-width: 34rem;
+    margin: var(--space-l) 0 0;
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--rule-dark);
+  }
+  @media (min-width: 30rem) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* Number on top, label under it; numbers stay on one line across the row. */
+  .facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+  }
+  .facts dt {
+    margin-top: 0.3rem;
+    color: var(--text-dark);
+    font-size: var(--step--1);
+    line-height: 1.3;
+  }
+  .note {
+    margin-top: var(--space-s);
+    color: var(--fog);
+    font-size: var(--step--1);
+  }
+
+  /* 2026 season */
+  .robot-name {
+    font-family: var(--font-brand);
+    font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .events {
+    display: grid;
+    gap: var(--space-s);
+    margin: var(--space-l) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .events > li {
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--rule-light);
+  }
+  .events > li:first-child {
+    border-top: 0;
+  }
+  .event-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .event-place {
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+  }
+  .events ul {
+    margin: 0.3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .events ul li {
+    font-size: var(--step-caption);
+    font-weight: 600;
+  }
+  .events ul li::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.5em;
+    background: var(--bumper-yellow);
+    outline: 1px solid var(--ink);
+  }
+
+  /* At competition: two photos side by side at their natural shapes */
+  .wins {
+    font-weight: 600;
+    color: var(--paper) !important;
+  }
+  .pair {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-xl);
+    align-items: start;
+  }
+  /* Desktop: both photos at the same height, each at its natural width (nothing cropped). */
+  @media (min-width: 48rem) {
+    .pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-l);
+    }
+    .pair figure {
+      display: table;
+    }
+    .pair figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    .pair :global(img) {
+      width: auto;
+      max-width: 44vw;
+      height: min(32rem, 62vh);
+      object-fit: contain;
+    }
+  }
+
+  /* Every robot */
+  .robot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: var(--space-xl) 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  @media (min-width: 48rem) {
+    .robot-grid {
+      grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    }
+  }
+  .robot-grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: var(--space-s) var(--space-s) var(--space-m) 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .r-year {
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+  }
+  .r-name {
+    font-family: var(--font-brand);
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    overflow-wrap: anywhere;
+    letter-spacing: 0.02em;
+  }
+  .r-champs {
+    justify-self: start;
+    margin-top: 0.2rem;
+    padding: 0.1rem 0.4rem;
+    background: var(--bumper-yellow);
+    color: var(--field-black);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .r-qualified {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .text-link :global(.chevron) {
+    color: var(--ink);
+    background: var(--bumper-yellow);
+    padding: 0.15em 0.25em;
+  }
+  .join .btn :global(.chevron) {
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+  .join .btn {
+    margin-top: var(--space-l);
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+// Section 8: Partners. One featured partner story, then how partners help.
+// A quiet sponsor logo row appears only once logos are added in home.json (partners.logos).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const p = home.partners;
+const logos = p.logos as { name: string; file: string; href?: string }[];
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logos/sponsors/*', { eager: true });
+---
+<section id="partners" class="partners on-paper" aria-labelledby="partners-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="partners-title">{p.heading}</h2>
+    </header>
+
+    <article class="feature" data-reveal>
+      <figure>
+        <Photo photo={p.feature.photo} sizes="(min-width: 60rem) 36vw, 100vw" widths={[480, 800, 1200]} />
+        <figcaption>{p.feature.photo.caption}</figcaption>
+      </figure>
+      <div class="feature-text">
+        <p class="kicker">{p.feature.kicker}</p>
+        <h3>{p.feature.title}</h3>
+        <p class="body">{p.feature.body}</p>
+      </div>
+    </article>
+
+    <div class="help" data-reveal>
+      <h3 class="help-heading">{p.helpHeading}</h3>
+      <ul>
+        {p.help.map((h) => (
+          <li>
+            <p class="help-title">{h.title}</p>
+            <p>{h.line}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {logos.length > 0 && (
+      <ul class="logos" aria-label="Sponsors">
+        {logos.map((l) => {
+          const src = logoFiles[`/src/assets/logos/sponsors/${l.file}`]?.default;
+          if (!src) return null;
+          const img = <Image src={src} alt={l.name} height={48} densities={[1, 2]} />;
+          return <li>{l.href ? <a href={l.href} rel="noopener">{img}</a> : img}</li>;
+        })}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .partners {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .head {
+    margin-bottom: var(--space-xl);
+  }
+  h2 {
+    max-width: 18ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+
+  .feature {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: center;
+  }
+  figure {
+    margin: 0;
+  }
+  /* Natural shape, nothing cropped. */
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: var(--space-xs);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .kicker {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  h3 {
+    margin-top: var(--space-xs);
+    font-size: var(--step-3);
+    font-stretch: 92%;
+  }
+  .body {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  @media (min-width: 60rem) {
+    .feature {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    figure {
+      display: table;
+    }
+    figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    figure :global(img) {
+      width: auto;
+      height: min(34rem, 68vh);
+    }
+  }
+
+  /* How partners help: a quiet three-column row, not cards */
+  .help {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 2px solid var(--ink);
+  }
+  .help-heading {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .help ul {
+    display: grid;
+    gap: var(--space-m) var(--space-l);
+    margin: var(--space-m) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .help li p:not(.help-title) {
+    max-width: 34ch;
+    margin-top: var(--space-2xs);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+  .help-title {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  @media (min-width: 48rem) {
+    .help ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-xl);
+    margin: var(--space-xl) 0 0;
+    padding: var(--space-m) 0 0;
+    border-top: 1px solid var(--rule-light);
+    list-style: none;
+  }
+  .logos :global(img) {
+    width: auto;
+    height: 48px;
+    filter: grayscale(1);
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,347 @@
+---
+// The Our story timeline, 2012 → today (used on /our-story). Swipe on phones; on desktop,
+// scroll with the buttons, a trackpad or the keyboard. FIRST Championship (Worlds) stops are marked:
+// a solid dot for the years the team went, a ring for 2026 (qualified, did not attend).
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import s from '../data/story.json';
+// Group a stop's awards by event, so each event is named once.
+const byEvent = (awards: { name: string; event: string }[]) => {
+  const groups = new Map<string, string[]>();
+  for (const a of awards) groups.set(a.event, [...(groups.get(a.event) ?? []), a.name]);
+  return [...groups];
+};
+---
+<section id="timeline" class="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h1 id="story-title">{s.heading}</h1>
+      <p class="intro">{s.intro}</p>
+    </header>
+
+    <div class="controls" data-reveal>
+      <ul class="legend">
+        <li><span class="dot dot-champs" aria-hidden="true"></span> Went to Worlds</li>
+        <li><span class="dot dot-qualified" aria-hidden="true"></span> Qualified, did not attend</li>
+      </ul>
+      <div class="buttons">
+        <button type="button" class="nav-btn" data-tl-prev aria-label="Earlier" aria-controls="story-track">
+          <Chevron class="flip" />
+        </button>
+        <button type="button" class="nav-btn" data-tl-next aria-label="Later" aria-controls="story-track">
+          <Chevron />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="track-outer">
+    <ol class="track" id="story-track" tabindex="0" aria-label="Timeline, 2012 to today" data-tl-track>
+      {s.stops.map((stop) => (
+        <li class:list={['stop', { 'has-photo': stop.photo, champs: stop.champs, qualified: stop.qualified }]}>
+          <div class="marker" aria-hidden="true">
+            <span class:list={['dot', { 'dot-champs': stop.champs, 'dot-qualified': stop.qualified }]}></span>
+          </div>
+          <p class="year">{stop.year}</p>
+          {stop.photo && (
+            <figure>
+              <Photo photo={stop.photo} sizes="(min-width: 60rem) 30vw, 80vw" widths={[400, 640, 960]} />
+              <figcaption>{stop.photo.caption}</figcaption>
+            </figure>
+          )}
+          <h2 class="stop-title">
+            {stop.title}
+            {stop.place && <span class="place">{stop.place}</span>}
+          </h2>
+          {stop.robot && <p class="robot">Robot: <span>{stop.robot}</span></p>}
+          <p class="body">{stop.body}</p>
+          {stop.awards && (
+            <div class="awards">
+              <p class="awards-label">{stop.awards.length === 1 ? 'Award' : `${stop.awards.length} awards`}</p>
+              <dl>
+                {byEvent(stop.awards).map(([event, names]) => (
+                  <div>
+                    <dt>{event}</dt>
+                    {names.map((n) => <dd>{n}</dd>)}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story {
+    padding-block: var(--space-l) var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+    overflow: hidden;
+  }
+  .head {
+    display: grid;
+    gap: var(--space-s);
+  }
+  h1 {
+    max-width: 16ch;
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .intro {
+    max-width: var(--measure);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .buttons {
+    display: none;
+    gap: var(--space-2xs);
+  }
+  :global(.js) .buttons {
+    display: flex;
+  }
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--rule-dark);
+    background: none;
+    color: var(--paper);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-quick) ease,
+      opacity var(--dur-quick) ease;
+  }
+  .nav-btn:hover:not(:disabled) {
+    border-color: var(--bumper-yellow);
+  }
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .nav-btn :global(.flip) {
+    transform: scaleX(-1);
+  }
+  .nav-btn :global(.chevron) {
+    color: var(--bumper-yellow);
+  }
+
+  /* ---- Track: one row of stops on a shared rail, scroll-snapping ---- */
+  .track-outer {
+    margin-top: var(--space-m);
+  }
+  .track {
+    --stop-photo-h: clamp(12rem, 8rem + 12vw, 17rem);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-l);
+    margin: 0;
+    padding: 0 max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter))) var(--space-s);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-dark) transparent;
+  }
+  .track:focus-visible {
+    outline-offset: -3px;
+  }
+  .stop {
+    position: relative;
+    flex: none;
+    width: min(17rem, 72vw);
+    scroll-snap-align: start;
+  }
+  .stop.has-photo {
+    width: fit-content;
+    min-width: min(17rem, 72vw);
+    max-width: min(30rem, 84vw);
+  }
+  /* Text never widens a photo stop: it wraps to the photo's width (or 17rem, whichever is wider). */
+  .has-photo > :not(.marker, .year, figure),
+  .has-photo figcaption {
+    width: 0;
+    min-width: 100%;
+  }
+  .marker {
+    position: relative;
+    height: 1.5rem;
+    margin-bottom: var(--space-xs);
+  }
+  /* The rail runs through every stop and across the gap to the next one. */
+  .marker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: calc(-1 * var(--space-l));
+    height: 2px;
+    background: var(--rule-dark);
+  }
+  .stop:last-child .marker::before {
+    right: 0;
+  }
+  .dot {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--fog);
+    border-radius: 50%;
+    background: var(--field-black);
+    transform: translateY(-50%);
+  }
+  .legend .dot {
+    position: static;
+    transform: none;
+  }
+  .dot-champs,
+  .dot-qualified {
+    width: 18px;
+    height: 18px;
+    border-color: var(--bumper-yellow);
+    background: var(--bumper-yellow);
+  }
+  .dot-qualified {
+    border-width: 3px;
+    background: var(--field-black);
+  }
+
+  .year {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+  }
+  .champs .year {
+    color: var(--bumper-yellow);
+  }
+  figure {
+    margin: var(--space-s) 0 0;
+  }
+  /* Same height for every photo; each keeps its natural shape, nothing is cropped. */
+  figure :global(img) {
+    width: auto;
+    max-width: 100%;
+    height: var(--stop-photo-h);
+    object-fit: contain;
+    object-position: left bottom;
+  }
+  figcaption {
+    margin-top: var(--space-2xs);
+    color: var(--fog);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+  .stop-title {
+    margin-top: var(--space-s);
+    font-size: var(--step-1);
+    font-stretch: 95%;
+    line-height: 1.15;
+  }
+  .place {
+    display: block;
+    margin-top: 0.15em;
+    color: var(--bumper-yellow);
+    font-size: 0.85em;
+  }
+  .robot {
+    margin-top: var(--space-2xs);
+    color: var(--fog);
+    font-size: var(--step-caption);
+  }
+  .robot span {
+    color: var(--paper);
+    font-family: var(--font-brand);
+    font-size: 0.9em;
+    letter-spacing: 0.03em;
+  }
+  .body {
+    margin-top: var(--space-2xs);
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+  .awards {
+    margin-top: var(--space-s);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .awards-label {
+    color: var(--bumper-yellow);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  .awards dl {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.4rem 0 0;
+  }
+  .awards dt {
+    color: var(--fog);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .awards dd {
+    margin: 0.1rem 0 0;
+    color: var(--paper);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tl-track]').forEach((track) => {
+    const section = track.closest('section')!;
+    const prev = section.querySelector<HTMLButtonElement>('[data-tl-prev]')!;
+    const next = section.querySelector<HTMLButtonElement>('[data-tl-next]')!;
+    const step = () => Math.max(track.clientWidth * 0.8, 260);
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

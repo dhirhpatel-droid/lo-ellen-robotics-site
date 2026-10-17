@@ -1,0 +1,30 @@
+---
+// Placeholder pages for nav links. Each will be replaced by a real page in a later phase.
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import Chevron from '../components/Chevron.astro';
+
+export function getStaticPaths() {
+  return site.placeholderPages.map((p) => ({ params: { slug: p.slug }, props: { title: p.title } }));
+}
+const { title } = Astro.props;
+---
+<Base title={title}>
+  <section class="placeholder on-paper">
+    <div class="wrap">
+      <h1>This page is coming soon.</h1>
+      <p>We're building the site in phases. For now, head back to the <a href="/">homepage</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .placeholder {
+    min-height: 70vh;
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  h1 {
+    margin-block: var(--space-m);
+    font-size: var(--step-4);
+  }
+</style>

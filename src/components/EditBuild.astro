@@ -1,0 +1,201 @@
+---
+// EDIT page: "What you build in Grade 9". Heading on the left, photos in two loose columns on
+// the right, each at its own shape (nothing cropped). Items come from build.items in
+// src/data/edit.json: a photo, a video, or an empty spot (photo: null) that shows "Photo coming soon".
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import edit from '../data/edit.json';
+
+const b = edit.build;
+---
+<section class="build" aria-labelledby="build-title">
+  <div class="wrap layout">
+    <header class="head">
+      <h2 id="build-title">{b.heading}</h2>
+      <p class="lead">{b.body}</p>
+    </header>
+
+    <ul class="items">
+      {b.items.map((item) => (
+        <li>
+          <figure>
+            {item.video ? (
+              <div class="clip">
+                <video
+                  data-edit-clip
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={item.video.poster}
+                  width={item.video.width}
+                  height={item.video.height}
+                  aria-label={item.video.label}
+                >
+                  <source src={item.video.src} type="video/mp4" />
+                </video>
+                <button class="clip-toggle" type="button" data-edit-clip-toggle>
+                  <span data-label>Play video</span>
+                </button>
+              </div>
+            ) : item.photo ? (
+              <Photo photo={item.photo} sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 45vw, 100vw" widths={[400, 640, 960, 1200]} />
+            ) : (
+              <div class="placeholder" role="img" aria-label="Photo coming soon.">
+                <Chevron />
+                <span aria-hidden="true">Photo coming soon</span>
+                {import.meta.env.DEV && <span class="todo">{item._todo}</span>}
+              </div>
+            )}
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .build {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  h2 {
+    max-width: 14ch;
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .lead {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: 4fr 8fr;
+      align-items: start;
+    }
+    /* The heading stays in view while the photos scroll past */
+    .head {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-m));
+    }
+  }
+
+  /* Two loose columns: photos of different heights fall into a staggered, journal-like run */
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 36rem) {
+    .items {
+      columns: 2;
+      column-gap: var(--space-m);
+    }
+  }
+  .items li {
+    break-inside: avoid;
+    margin-bottom: var(--space-l);
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img),
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    max-width: var(--measure);
+    margin-top: var(--space-xs);
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+
+  /* ---- The line-follower clip ---- */
+  .clip {
+    position: relative;
+  }
+  .clip-toggle {
+    position: absolute;
+    left: var(--space-xs);
+    bottom: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    background: var(--field-black);
+    color: var(--paper);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .clip-toggle:hover {
+    background: var(--bumper-yellow);
+    color: var(--ink);
+  }
+
+  /* ---- An empty spot waiting for a photo ---- */
+  .placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-xs);
+    aspect-ratio: 3 / 4;
+    border: 1px dashed var(--rule-dark);
+    color: var(--fog);
+    font-size: var(--step-caption);
+  }
+  .placeholder :global(.chevron) {
+    color: var(--bumper-yellow);
+  }
+  .todo {
+    padding: 0.2rem 0.5rem;
+    background: var(--bumper-yellow);
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-align: center;
+    max-width: 22ch;
+  }
+</style>
+
+<script>
+  // The clip loops silently while it's on screen. It never starts on its own for people
+  // who prefer reduced motion, and the button always lets anyone pause or play it.
+  const video = document.querySelector<HTMLVideoElement>('[data-edit-clip]');
+  const button = document.querySelector<HTMLButtonElement>('[data-edit-clip-toggle]');
+  if (video && button) {
+    const label = button.querySelector('[data-label]')!;
+    let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => {
+      const playing = !video.paused;
+      label.textContent = playing ? 'Pause video' : 'Play video';
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        video.play().catch(() => {});
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused) video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.4 }).observe(video);
+  }
+</script>

@@ -1,0 +1,130 @@
+---
+// Section 7 on the homepage: a short version of Our story that links to the full page.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+import story from '../data/story.json';
+
+const t = home.storyTeaser;
+// Every year the team qualified for Worlds; 2026 is marked as qualified but not attended.
+const champs = story.stops.filter((s) => s.champs || s.qualified);
+---
+<section id="our-story" class="teaser" aria-labelledby="teaser-title">
+  <div class="wrap layout">
+    <div class="text" data-reveal>
+      <h2 id="teaser-title">{t.heading}</h2>
+      <p class="body">{t.body}</p>
+
+      <h3 class="champs-heading">Years we qualified for Worlds</h3>
+      <ol class="champs">
+        {champs.map((c) => (
+          <li class:list={{ qualified: c.qualified }}>
+            <span class="year">{c.year}</span>
+            <span class="place">{c.place}</span>
+          </li>
+        ))}
+      </ol>
+
+      <a class="btn btn-primary" href={t.href}>{t.cta} <Chevron /></a>
+    </div>
+
+    <figure data-reveal style="--reveal-delay: 120ms">
+      <Photo photo={t.photo} sizes="(min-width: 60rem) 40vw, 100vw" widths={[480, 800, 1200]} />
+      <figcaption>{t.photo.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .teaser {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h2 {
+    max-width: 16ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .body {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .champs-heading {
+    margin-top: var(--space-l);
+    color: var(--fog);
+    font-family: var(--font-body);
+    font-size: var(--step-caption);
+    font-weight: 400;
+  }
+  .champs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    margin: var(--space-xs) 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+  .champs li {
+    display: grid;
+  }
+  .year {
+    color: var(--bumper-yellow);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+  }
+  .qualified .year {
+    color: var(--fog);
+  }
+  .place {
+    margin-top: 0.2rem;
+    color: var(--text-dark);
+    font-size: var(--step--1);
+  }
+  .btn :global(.chevron) {
+    color: inherit;
+  }
+  figure {
+    margin: 0;
+  }
+  /* Natural shape, nothing cropped */
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 60rem) {
+    figure {
+      display: table;
+    }
+    figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    figure :global(img) {
+      width: auto;
+      height: min(32rem, 64vh);
+    }
+  }
+  figcaption {
+    margin-top: var(--space-xs);
+    color: var(--fog);
+    font-size: var(--step-caption);
+  }
+</style>

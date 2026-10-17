@@ -1,0 +1,169 @@
+{
+  "_readme": "Content for the FTC page (/ftc). Team cards come from src/data/ftc-teams.json.",
+  "_sources": "Six FTC teams in 2025–26 (confirmed by the team); team names and focus lines: 2026 sponsorship package p.5 and p.8. Team results: FIRST Tech Challenge events site (ftc-events.firstinspires.org, team pages, checked Oct 9, 2026). 2025 FRC + FTC world championships: CBC News (verified list). 16413 competed 2019–20 to 2024–25: confirmed by the team and FIRST. Photo 84: 2025–26 DECODE match with 16415 and 20105 (confirmed by the team). Photo 53: INTO THE DEEP (2024–25) Ontario Provincial Championship signage visible; team not identified on the photo. 2025–26 results for 20105 (Connect Award 2nd place, FIRST Leadership Award finalist at the Ontario Provincial Championship): ftc-events and confirmed by the team (Oct 13 2026). History photos 70, 71, 73: team numbers not visible, so teams are not named.",
+  "hero": {
+    "label": "FTC",
+    "heading": "Where students learn to compete.",
+    "body": "FIRST Tech Challenge is where Lo-Ellen students learn to compete, specialize and take ownership before FRC. On one of our six FTC teams, a small group designs, builds, codes and drives its own robot through a full season.",
+    "photo": {
+      "file": "42-ftc-all-teams-group.jpg",
+      "alt": "Students from all of Lo-Ellen's FTC teams posing together in their team colours of blue, maroon, orange, yellow and grey, some wearing medals.",
+      "caption": "Lo-Ellen's FTC teams together, each in its team colours."
+    }
+  },
+  "teams": {
+    "label": "Our teams",
+    "heading": "Six teams, each with its own robot and its own cause.",
+    "body": "Every team picks a focus beyond the robot. Here is what each one works toward."
+  },
+  "highlight": {
+    "label": "This season",
+    "team": "20105 · Lo-Ellen EDIT (Grey)",
+    "heading": "Inspire Award winners.",
+    "body": "In the 2025–26 season, 20105 won the Inspire Award, FTC's top award, at the Sudbury Qualifier, then went on to the Ontario Provincial Championship.",
+    "results": [
+      {
+        "event": "Sudbury Qualifier",
+        "items": [
+          "Inspire Award",
+          "Finalist alliance, 1st team selected"
+        ]
+      },
+      {
+        "event": "Bolton Qualifier",
+        "items": [
+          "Connect Award"
+        ]
+      },
+      {
+        "event": "Ontario Provincial Championship",
+        "items": [
+          "Connect Award, 2nd place",
+          "FIRST Leadership Award finalist"
+        ]
+      }
+    ],
+    "photo": {
+      "file": "84-ftc-decode-match-home-gym.jpg",
+      "alt": "An FTC match in Lo-Ellen's gym, with drivers in Lo-Ellen shirts at the field wall and robots 16415 and 20105 on the field.",
+      "caption": "16415 and 20105 in a DECODE match in our gym, 2025–26."
+    },
+    "worlds": {
+      "heading": "2025: both world championships.",
+      "body": "In 2025, Lo-Ellen became the first Canadian team from northern Ontario to qualify for both the FRC and FTC world championships in the same year. On the FTC side, team 16413 won the Inspire Award and was winning alliance captain at the Ontario Provincial Championship, then earned the Innovate Award 2nd place at the FIRST Championship.",
+      "photo": {
+        "file": "53-ftc-provincial-championship.jpg",
+        "alt": "An FTC team in black Lo-Ellen Robotics hoodies and medals holding trophies, an orange FIRST Tech Challenge Ontario Provincial Championship banner and an INTO THE DEEP Ontario Provincial Championship sign.",
+        "caption": "Lo-Ellen students with the Ontario Provincial Championship banner and trophies in the 2024–25 INTO THE DEEP season."
+      }
+    }
+  },
+  "experience": {
+    "label": "What FTC is like",
+    "heading": "Build it, break it, fix it, drive it.",
+    "photos": [
+      {
+        "file": "62-ftc-students-working-in-pit.jpg",
+        "alt": "FTC students in team shirts working on two robots on a table in the competition pit.",
+        "caption": "Students work on two robots side by side in the pit."
+      },
+      {
+        "file": "61-ftc-students-working-on-22309.jpg",
+        "alt": "FTC students in safety glasses gathered around robot 22309 on a workbench.",
+        "caption": "A team gathers around robot 22309 to work on it together."
+      },
+      {
+        "file": "66-ftc-match-field-robots.jpg",
+        "alt": "Robots on an FTC field during a match, with people watching behind the field wall.",
+        "caption": "Robots on the field during a match."
+      },
+      {
+        "file": "65-ftc-student-building-drivetrain.jpg",
+        "alt": "A student in a grey hoodie building a robot drivetrain on a workbench.",
+        "caption": "A student builds a drivetrain on the bench."
+      }
+    ]
+  },
+  "history": {
+    "label": "Teams change, the program continues",
+    "heading": "Teams change. Students graduate. The program survives.",
+    "body": "Lo-Ellen's FTC program has always been bigger than any one team. Team 16413 competed for six seasons, from 2019–20 to 2024–25, and retired when its students graduated. The other teams carried on, and in 2025–26 team 20105 reached the Ontario Provincial Championship.",
+    "milestones": [
+      {
+        "season": "2020–21",
+        "line": "Inspire Award 3rd place at a remote Ontario Provincial Championship.",
+        "team": "16413"
+      },
+      {
+        "season": "2022–23",
+        "line": "Inspire Award 3rd place and the Connect Award at the Ontario Provincial Championship.",
+        "team": "16413"
+      },
+      {
+        "season": "2023–24",
+        "line": "Finalist alliance and the Connect Award at the Ontario Provincial Championship.",
+        "team": "16413"
+      },
+      {
+        "season": "2024–25",
+        "line": "Inspire Award and winning alliance captain at the Ontario Provincial Championship; Innovate Award 2nd place at the FIRST Championship.",
+        "team": "16413"
+      },
+      {
+        "season": "2025–26",
+        "team": "20105 · Lo-Ellen EDIT (Grey)",
+        "line": "Ontario Provincial Championship: Connect Award 2nd place and a FIRST Leadership Award finalist."
+      }
+    ],
+    "photos": [
+      {
+        "file": "60-ftc-22309-robot-on-field.jpg",
+        "alt": "Robot 22309, its number lit in purple, on the FTC field with referees in striped shirts behind it.",
+        "caption": "22309 on the field at an event."
+      },
+      {
+        "file": "70-ftc-team-thumbs-up.jpg",
+        "alt": "Four students in black Lo-Ellen Robotics hoodies and orange caps giving a thumbs up beside an FTC field, with a crowd in the stands behind them.",
+        "caption": "Thumbs up beside the field at an event."
+      },
+      {
+        "file": "64-ftc-team-holding-16415-robot.jpg",
+        "alt": "An FTC team in maroon EDIT hoodies smiling and holding up their robot, numbered 16415, at a competition.",
+        "caption": "16415 holding up their robot at a competition."
+      },
+      {
+        "file": "71-ftc-team-blue-medals.jpg",
+        "alt": "An FTC team in blue Lo-Ellen hoodies wearing medals, one holding a trophy, in front of a FIRST Tech Challenge backdrop.",
+        "caption": "A team in blue with their medals and a trophy."
+      },
+      {
+        "file": "56-ftc-22310-robot.jpg",
+        "alt": "Robot 22310, black with orange parts and its number in orange, on the floor with a student's hand on it.",
+        "caption": "22310, in its orange team colour."
+      },
+      {
+        "file": "73-ftc-team-maroon-medals.jpg",
+        "alt": "An FTC team in maroon EDIT hoodies wearing medals, one holding a trophy, in front of a FIRST Tech Challenge backdrop.",
+        "caption": "A team in maroon EDIT hoodies with their medals."
+      }
+    ]
+  },
+  "next": {
+    "heading": "After FTC.",
+    "body": "FTC students go on to lead on FRC 4069, and many come back to help the Grade 9 EDIT class that comes after them.",
+    "links": [
+      {
+        "label": "Meet FRC 4069",
+        "href": "/frc-4069"
+      },
+      {
+        "label": "See EDIT",
+        "href": "/edit"
+      },
+      {
+        "label": "Join us",
+        "href": "/#join-us"
+      }
+    ]
+  }
+}

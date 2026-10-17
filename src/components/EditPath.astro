@@ -1,0 +1,142 @@
+---
+// EDIT page: "Where it leads". The Grade 9 → Alumni path as one line, with Grade 9 marked.
+// Steps come from path.steps in src/data/edit.json.
+import Chevron from './Chevron.astro';
+import edit from '../data/edit.json';
+
+const p = edit.path;
+---
+<section class="path" aria-labelledby="path-title">
+  <div class="wrap">
+    <h2 id="path-title">{p.heading}</h2>
+    <p class="lead">{p.body}</p>
+
+    <ol class="steps">
+      {p.steps.map((s) => (
+        <li class:list={{ current: s.current }} aria-current={s.current ? 'step' : undefined}>
+          <span class="dot" aria-hidden="true"></span>
+          <p class="when">{s.when}{s.current && <span class="here"> · You are here</span>}</p>
+          <h3>{s.name}</h3>
+          <p class="line">{s.line}</p>
+          {s.href && (
+            <a class="go" href={s.href}>{s.linkLabel} <Chevron /></a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  h2 {
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .lead {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+
+  /* Phones: a vertical line down the left, one dot per step */
+  .steps {
+    position: relative;
+    display: grid;
+    gap: var(--space-l);
+    margin: var(--space-xl) 0 0;
+    padding: 0 0 0 var(--space-l);
+    list-style: none;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--ink);
+  }
+  li {
+    position: relative;
+  }
+  .dot {
+    position: absolute;
+    left: calc(-1 * var(--space-l));
+    top: 0.3rem;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+  }
+  .current .dot {
+    background: var(--bumper-yellow);
+    outline: 4px solid var(--bumper-yellow);
+  }
+  .when {
+    color: var(--text-paper);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .here {
+    color: var(--ink);
+  }
+  h3 {
+    margin-top: 0.2rem;
+    font-size: var(--step-1);
+    font-stretch: 92%;
+  }
+  .line {
+    max-width: 30ch;
+    margin-top: 0.35rem;
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .current h3 {
+    display: inline;
+    background: var(--bumper-yellow);
+    box-shadow: 0 0 0 0.2em var(--bumper-yellow);
+  }
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 2.75rem;
+    margin-top: 0.2rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .go :global(.chevron) {
+    color: inherit;
+  }
+
+  /* Desktop: one horizontal line across, five steps in a row */
+  @media (min-width: 60rem) {
+    .steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-m);
+      padding: var(--space-l) 0 0;
+    }
+    .steps::before {
+      left: 0;
+      right: 0;
+      top: 0.45rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .dot {
+      left: 0;
+      top: calc(-1 * var(--space-l));
+    }
+  }
+</style>

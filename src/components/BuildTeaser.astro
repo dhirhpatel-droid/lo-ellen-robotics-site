@@ -1,0 +1,114 @@
+---
+// Section 5 on the homepage: a short version of How we build that links to the full roles
+// on the FRC 4069 page. Role names and lines come from home.json → build.roles.
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const t = home.buildTeaser;
+const roles = home.build.roles.map((r) => ({
+  name: r.name,
+  // "You'll like this if you like X" → "If you like X"
+  line: r.likeIf.replace(/^You'll like this if /, 'If '),
+}));
+---
+<section id="how-we-build" class="teaser" aria-labelledby="build-teaser-title">
+  <div class="wrap layout">
+    <div class="text" data-reveal>
+      <h2 id="build-teaser-title">{t.heading}</h2>
+      <p class="body">{t.body}</p>
+      <a class="btn btn-primary" href={t.href}>{t.cta} <Chevron /></a>
+    </div>
+
+    <ul class="roles" data-reveal style="--reveal-delay: 120ms">
+      {roles.map((r) => (
+        <li>
+          <a href={t.href}>
+            <span class="name"><Chevron class="marker" />{r.name}</span>
+            <span class="line">{r.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .teaser {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+    }
+  }
+  h2 {
+    max-width: 14ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .body {
+    max-width: var(--measure);
+    margin: var(--space-s) 0 var(--space-l);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .btn :global(.chevron) {
+    color: inherit;
+  }
+
+  .roles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .roles a {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-m) 0;
+    border-bottom: 1px solid var(--rule-dark);
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (min-width: 48rem) {
+    .roles a {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: baseline;
+      gap: var(--space-l);
+    }
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 750;
+    font-stretch: 92%;
+    line-height: 1.1;
+  }
+  .name :global(.marker) {
+    color: var(--bumper-yellow);
+    transition: transform var(--dur-quick) var(--ease-out);
+  }
+  .line {
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .roles a:hover .name {
+    color: var(--bumper-yellow);
+  }
+  .roles a:hover :global(.marker) {
+    transform: translateX(0.2em);
+  }
+</style>

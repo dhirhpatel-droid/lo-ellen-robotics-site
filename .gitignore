@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Not used by the site build; kept locally only
+screenshots/
+images/
+
+# Local Claude Code settings
+.claude/settings.local.json

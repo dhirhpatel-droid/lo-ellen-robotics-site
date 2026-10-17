@@ -1,0 +1,106 @@
+---
+// Section 6: Beyond the shop. Outreach in words, two verified numbers, three photos in a row.
+import Photo from './Photo.astro';
+import Stats from './Stats.astro';
+import home from '../data/home.json';
+
+const b = home.beyond;
+---
+<section id="beyond-the-shop" class="beyond on-paper" aria-labelledby="beyond-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="beyond-title">{b.heading}</h2>
+    </header>
+
+    <div class="intro">
+      <p class="body" data-reveal>{b.body}</p>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <Stats stats={b.stats} />
+      </div>
+    </div>
+
+    {/* Three photos in one row, all the same height, each with its caption right underneath.
+         Column widths follow each photo's shape, so nothing is squeezed. The site-tour photo is
+         framed 3:2 on the group's faces and hard hats. */}
+    <ul class="tiles">
+      {b.tiles.map((t) => (
+        <li>
+          <figure>
+            <Photo photo={t.photo} sizes="(min-width: 60rem) 33vw, 100vw" widths={[400, 640, 960, 1435]} />
+            <figcaption>{t.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .beyond {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .head {
+    margin-bottom: var(--space-l);
+  }
+  h2 {
+    max-width: 20ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+  .body {
+    max-width: var(--measure);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: end;
+    }
+  }
+
+  .tiles {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  figure {
+    margin: 0;
+  }
+  .tiles :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The site-tour photo is a tall portrait with lots of floor; a 3:2 frame keeps every face and hard hat */
+  .tiles li:nth-child(3) :global(img) {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  figcaption {
+    max-width: var(--measure);
+    margin-top: var(--space-xs);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  @media (min-width: 60rem) {
+    /* fr values = each photo's width-to-height ratio, so all three come out the same height */
+    .tiles {
+      grid-template-columns: 1.036fr 0.995fr 1.5fr;
+      align-items: start;
+    }
+  }
+</style>

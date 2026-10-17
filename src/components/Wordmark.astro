@@ -1,0 +1,15 @@
+---
+// The official Lo-Ellen Robotics logo (images/Lo-Ellen Robotics Logo.png).
+// White and yellow on transparent: use it on dark backgrounds only.
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/lo-ellen-robotics-logo.png';
+
+interface Props {
+  /** Display width in CSS pixels; height follows the logo's proportions. */
+  width: number;
+  alt?: string;
+  class?: string;
+}
+const { width, alt = 'Lo-Ellen Robotics', class: className } = Astro.props;
+---
+<Image src={logo} alt={alt} width={width} densities={[1, 2, 3]} format="webp" loading="eager" class={className} />

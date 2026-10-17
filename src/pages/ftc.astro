@@ -1,0 +1,425 @@
+---
+// FTC page. Text lives in src/data/ftc.json; team cards come from src/data/ftc-teams.json.
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Chevron from '../components/Chevron.astro';
+import TeamCard from '../components/TeamCard.astro';
+import ftc from '../data/ftc.json';
+import teamData from '../data/ftc-teams.json';
+import { getPhoto } from '../lib/photos';
+
+const { hero, teams, highlight, experience, history, next } = ftc;
+const teamList = teamData.teams;
+// History photos sit in rows of three. Each photo's width follows its shape (flex-grow = width / height),
+// so every photo in a row comes out the same height and none is cropped.
+const ratio = (file: string) => {
+  const img = getPhoto(file);
+  return +(img.width / img.height).toFixed(3);
+};
+const historyRows: (typeof history.photos)[] = [];
+for (let i = 0; i < history.photos.length; i += 3) historyRows.push(history.photos.slice(i, i + 3));
+---
+<Base title="FTC" description={hero.body}>
+  <!-- Hero -->
+  <section class="dark hero" aria-labelledby="ftc-title">
+    <div class="wrap two-col">
+      <div>
+        <h1 id="ftc-title">{hero.heading}</h1>
+        <p class="lead">{hero.body}</p>
+      </div>
+      <figure class="natural">
+        <Photo photo={hero.photo} sizes="(min-width: 60rem) 50vw, 100vw" widths={[480, 800, 1200, 1435]} priority />
+        <figcaption>{hero.photo.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Our teams -->
+  <section class="paper" aria-labelledby="teams-title">
+    <div class="wrap">
+      <header data-reveal>
+        <h2 id="teams-title">{teams.heading}</h2>
+        <p class="lead">{teams.body}</p>
+      </header>
+      <ul class="team-cards">
+        {teamList.map((t) => <TeamCard team={t} />)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Highlight -->
+  <section class="dark" aria-labelledby="highlight-title">
+    <div class="wrap">
+      <div class="two-col">
+        <div data-reveal>
+            <p class="detail">2025–26 season · FTC game: DECODE</p>
+          <p class="team-tag">{highlight.team}</p>
+          <h2 id="highlight-title">{highlight.heading}</h2>
+          <p class="lead">{highlight.body}</p>
+          <dl class="results">
+            {highlight.results.map((r) => (
+              <div>
+                <dt>{r.event}</dt>
+                {r.items.map((it) => <dd>{it}</dd>)}
+              </div>
+            ))}
+          </dl>
+        </div>
+        <figure class="natural wide" data-reveal>
+          <Photo photo={highlight.photo} sizes="(min-width: 60rem) 50vw, 100vw" widths={[640, 960, 1440, 2000]} />
+          <figcaption>{highlight.photo.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col reverse worlds">
+        <figure class="natural" data-reveal>
+          <Photo photo={highlight.worlds.photo} sizes="(min-width: 60rem) 34vw, 100vw" widths={[480, 800, 1200]} />
+          <figcaption>{highlight.worlds.photo.caption}</figcaption>
+        </figure>
+        <div data-reveal>
+          <h2>{highlight.worlds.heading}</h2>
+          <p class="lead">{highlight.worlds.body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What FTC is like -->
+  <section class="paper" aria-labelledby="exp-title">
+    <div class="wrap">
+      <header data-reveal>
+        <h2 id="exp-title">{experience.heading}</h2>
+      </header>
+      <ul class="photo-row">
+        {experience.photos.map((ph, i) => (
+          <li data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <figure>
+              <Photo photo={ph} sizes="(min-width: 60rem) 23vw, 50vw" widths={[320, 480, 720, 960]} />
+              <figcaption>{ph.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="dark" aria-labelledby="history-title">
+    <div class="wrap">
+      <div class="two-col top">
+        <header data-reveal>
+          <h2 id="history-title">{history.heading}</h2>
+          <p class="lead">{history.body}</p>
+        </header>
+        <ol class="milestones" data-reveal>
+          {history.milestones.map((m) => (
+            <li>
+              <span class="season">{m.season} <span class="team">{m.team}</span></span>
+              <span>{m.line}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="team-strip">
+        {historyRows.map((row) => (
+          <ul class="strip-row">
+            {row.map((ph) => (
+              <li style={`--r: ${ratio(ph.file)}`}>
+                <figure>
+                  <Photo photo={ph} sizes="(min-width: 60rem) 31vw, 50vw" widths={[320, 480, 720, 960]} />
+                  <figcaption>{ph.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Next step -->
+  <section class="paper next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">{next.heading}</h2>
+      <p class="lead">{next.body}</p>
+      <ul class="next-links">
+        {next.links.map((l, i) => (
+          <li>
+            <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']} href={l.href}>{l.label} <Chevron /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section {
+    padding-block: var(--space-2xl);
+  }
+  .dark {
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .hero {
+    padding-top: var(--space-l);
+  }
+  h1,
+  h2 {
+    max-width: 18ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .lead {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .dark .lead {
+    color: var(--text-dark);
+  }
+  .paper .lead {
+    color: var(--text-paper);
+  }
+  /* Section labels on paper: same yellow chip as the rest of the site */
+  .paper .label :global(.chevron) {
+    color: var(--ink);
+    background: var(--bumper-yellow);
+  }
+
+  /* ---- Shared: text + photo at its natural shape (nothing cropped) ---- */
+  .two-col {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: center;
+  }
+  .two-col.top {
+    align-items: start;
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .dark figcaption {
+    color: var(--fog);
+  }
+  .paper figcaption {
+    color: var(--text-paper);
+  }
+  @media (min-width: 60rem) {
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .two-col.reverse {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .two-col.top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .natural {
+      display: table;
+    }
+    .natural figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    /* Scale down to fit, keeping the photo's own shape (no letterbox, no crop). */
+    .natural :global(img) {
+      width: auto;
+      height: auto;
+      max-width: 40vw;
+      max-height: min(32rem, 64vh);
+    }
+    .natural.wide :global(img) {
+      max-width: 46vw;
+    }
+  }
+
+  /* ---- Team cards: a clean grid, every card the same structure and height ---- */
+  .team-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 36rem) {
+    .team-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .team-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Highlight ---- */
+  .team-tag {
+    display: block;
+    width: fit-content;
+    margin-top: var(--space-s);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--bumper-yellow);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .results {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 34rem;
+    margin: var(--space-l) 0 0;
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .results dt {
+    color: var(--fog);
+    font-size: var(--step-caption);
+  }
+  .results dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+    font-size: var(--step-read);
+  }
+  .results dd::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.55em;
+    background: var(--bumper-yellow);
+  }
+  .worlds {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--rule-dark);
+  }
+
+  /* ---- Photo rows: four photos of nearly the same shape, nothing cropped ---- */
+  .photo-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-s);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .photo-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-m);
+    }
+  }
+
+  /* ---- History ---- */
+  .milestones {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .milestones li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--rule-dark);
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+  .season {
+    color: var(--bumper-yellow);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 800;
+    font-stretch: 85%;
+  }
+  .team {
+    margin-left: 0.4em;
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: var(--step-caption);
+    font-weight: 600;
+    font-stretch: 100%;
+  }
+
+  /* Photos from across the teams: two columns on phones; rows of three on desktop */
+  .team-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-s);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+    align-items: start;
+  }
+  .strip-row {
+    display: contents;
+    list-style: none;
+  }
+  .team-strip figure {
+    margin: 0;
+  }
+  .team-strip :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 60rem) {
+    .team-strip {
+      display: grid;
+      grid-template-columns: none;
+      gap: var(--space-l);
+    }
+    .strip-row {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: var(--space-m);
+      align-items: flex-start;
+    }
+    .strip-row li {
+      flex: var(--r) 1 0;
+      min-width: 0;
+    }
+  }
+
+  /* ---- Next ---- */
+  .next-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-l) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .next-links :global(.chevron) {
+    color: inherit;
+    background: none !important;
+    padding: 0;
+  }
+  .btn-outline {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

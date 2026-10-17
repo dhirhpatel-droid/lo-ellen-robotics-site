@@ -1,0 +1,293 @@
+---
+// EDIT page (Grade 9). All text and photo choices live in src/data/edit.json.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import EditBuild from '../components/EditBuild.astro';
+import EditPath from '../components/EditPath.astro';
+import editLogo from '../assets/logos/edit-logo.png';
+import edit from '../data/edit.json';
+
+const { hero, about, join } = edit;
+const mailto = `mailto:${join.contact.email}?subject=${encodeURIComponent(join.contact.subject)}`;
+---
+<Base title="EDIT" description={hero.body}>
+  <!-- Hero: title and intro side by side, then the EDIT Lab photo at its own shape, caption beside it -->
+  <section class="hero" aria-labelledby="edit-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="mark">
+            <Image src={editLogo} alt="EDIT logo" width={96} height={96} densities={[1, 2, 3]} loading="eager" />
+            <p class="detail">{hero.detail}</p>
+          </div>
+          <h1 id="edit-title">{hero.heading}</h1>
+        </div>
+        <p class="lead">{hero.body}</p>
+      </div>
+      <figure class="hero-photo">
+        <Photo photo={hero.photo} sizes="(min-width: 60rem) 64vw, 100vw" widths={[640, 960, 1280, 1600, 2000]} priority />
+        <figcaption>{hero.photo.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- What EDIT is -->
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title">{about.heading}</h2>
+        {about.body.map((para) => <p class="about-text">{para}</p>)}
+      </div>
+      <div class="compass">
+        <p class="compass-intro">{about.compassIntro}</p>
+        <dl>
+          {about.compass.map((c) => (
+            <div>
+              <dt>{c.letter}</dt>
+              <dd>{c.line}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <EditBuild />
+  <EditPath />
+
+  <!-- How to join -->
+  <section class="join" aria-labelledby="join-title">
+    <div class="wrap join-grid">
+      <div>
+        <h2 id="join-title">{join.heading}</h2>
+        <p class="join-text">{join.who}</p>
+        <p class="join-text">{join.signup ?? join.signupFallback}</p>
+        {import.meta.env.DEV && !join.signup && <p class="todo">{join._todo_signup}</p>}
+      </div>
+      <div class="parents">
+        <h3>{join.parentsHeading}</h3>
+        <p>{join.parents}</p>
+        <p class="contact">
+          {join.contact.name}, {join.contact.role}<br />
+          <a href={`mailto:${join.contact.email}`}>{join.contact.email}</a>
+        </p>
+        <a class="btn btn-primary" href={mailto}>Email about EDIT</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    font-stretch: 92%;
+  }
+  figure {
+    margin: 0;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    padding-block: var(--space-m) var(--space-xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .mark img {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .mark .detail {
+    margin: 0;
+    max-width: 26ch;
+    color: var(--fog);
+  }
+  h1 {
+    max-width: 16ch;
+    margin-top: var(--space-m);
+    font-size: var(--step-4);
+    line-height: 1.02;
+  }
+  .hero-top {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .lead {
+    max-width: var(--measure);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .hero-photo {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-l);
+  }
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero-photo figcaption {
+    max-width: 30ch;
+    color: var(--fog);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  @media (min-width: 60rem) {
+    .hero-top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    /* Photo at its own 4:3 shape, scaled to fit the screen; the caption sits beside it at the bottom */
+    .hero-photo {
+      grid-template-columns: auto minmax(12rem, 1fr);
+      gap: var(--space-m);
+      align-items: end;
+    }
+    .hero-photo :global(img) {
+      width: auto;
+      max-width: 70vw;
+      max-height: min(46rem, 76vh);
+    }
+    .hero-photo figcaption {
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--rule-dark);
+    }
+  }
+
+  /* ---- What EDIT is ---- */
+  .about {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .about-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .about h2 {
+    font-size: var(--step-3);
+  }
+  .about-text {
+    max-width: 34ch;
+    margin-top: var(--space-m);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .about-text + .about-text {
+    max-width: var(--measure);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .compass-intro {
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+  }
+  dl {
+    margin: var(--space-s) 0 0;
+    border-top: 2px solid var(--ink);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: var(--space-s);
+    align-items: center;
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  dt {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--bumper-yellow);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+  }
+  dd {
+    margin: 0;
+    font-size: var(--step-read);
+    line-height: 1.4;
+  }
+  @media (min-width: 60rem) {
+    .about-grid {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+    }
+  }
+
+  /* ---- How to join ---- */
+  .join {
+    padding-block: var(--space-l) var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .join-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .join-grid > :first-child {
+    padding-top: var(--space-m);
+    border-top: 2px solid var(--ink);
+  }
+  .join h2 {
+    font-size: var(--step-3);
+  }
+  .join-text {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .parents {
+    padding: var(--space-m);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--rule-light);
+  }
+  .parents h3 {
+    font-size: var(--step-1);
+  }
+  .parents p {
+    max-width: var(--measure);
+    margin-top: var(--space-xs);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+  .parents .contact {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .contact a {
+    color: var(--ink);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .parents .btn {
+    margin-top: var(--space-m);
+  }
+  .todo {
+    display: inline-block;
+    margin-top: var(--space-s);
+    padding: 0.2rem 0.5rem;
+    background: var(--bumper-yellow);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  @media (min-width: 60rem) {
+    .join-grid {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+  }
+</style>

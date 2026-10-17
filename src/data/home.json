@@ -1,0 +1,406 @@
+{
+ "_readme": "Homepage text and photo choices. Photo files live in src/assets/photos/. To swap a photo, copy the new file there and change \"file\". Always write real alt text: describe what is happening in the photo.",
+ "hero": {
+  "_variant_help": "Hero layout: \"patch\" (photo fills the screen, a small solid panel with the text sits in the bottom-left corner) or \"strip\" (photo shown clear on top, text in a black strip under it).",
+  "variant": "overlay",
+  "label": "FRC 4069 · Sudbury, Ontario · Est. 2012",
+  "numerals": "4069",
+  "headline": "There is a place for everyone in STEM.",
+  "subline": "From Grade 9 EDIT to FTC and FRC 4069, students design, build, program, lead and teach.",
+  "primary": {
+   "label": "Explore the program",
+   "href": "#who-we-are"
+  },
+  "secondary": {
+   "label": "Meet FRC 4069",
+   "href": "/frc-4069"
+  },
+  "photo": {
+   "file": "13-frc-2026-robot-full.jpg",
+   "alt": "Lo-Ellen's 2026 robot, Tarvos, on the field with its blue 4069 bumpers, its hopper full of yellow balls, and the REBUILT goal behind it.",
+   "position": "50% 50%",
+   "caption": "Tarvos, the 2026 robot, on the REBUILT field. Photo: Art233"
+  },
+  "_slides_help": "After the page loads, the hero crossfades slowly through these photos once, then returns to the main photo above and stays there (skipped for reduced-motion visitors). Use [] to show only the main photo. A photo works here only if its people or robot are in the top third of the frame: on phones the text covers the lower two-thirds. Checked Oct 2026: 84 passes at 360, 390, 1280 and 1440px wide. Rejected: 01 (too similar to 13), 02 (team 4308's robot), 14, 03 and 39 (subject hidden behind the text on phones).",
+  "slides": [
+   {
+    "file": "84-ftc-decode-match-home-gym.jpg",
+    "position": "78% 50%",
+    "caption": "FTC 16415 and 20105 in our gym, 2025–26"
+   }
+  ]
+ },
+ "whoWeAre": {
+  "label": "Who we are",
+  "lead": "Lo-Ellen Robotics is a student-run robotics program at Lo-Ellen Park Secondary School.",
+  "body": "It started in 2012 with two students and one FRC team. Today the program includes four FIRST LEGO League teams, the Grade 9 EDIT class, six FTC teams and FRC Team 4069.",
+  "_sources": "Team counts (4 FLL, 1 FRC) from the 2026 sponsorship package, page 5. Six FTC teams compete in 2025–26 (the package's 8 includes two teams not running this year): confirmed by the team (Oct 2026).",
+  "stats": [
+   {
+    "value": 2012,
+    "countFrom": 2000,
+    "label": "First season"
+   },
+   {
+    "value": 32,
+    "countFrom": 0,
+    "label": "FRC awards"
+   },
+   {
+    "value": 6,
+    "countFrom": 0,
+    "label": "Times qualified for Worlds"
+   }
+  ],
+  "photo": {
+   "file": "19-team-whole-program-shop-overhead.jpg",
+   "alt": "The whole Lo-Ellen Robotics program, dozens of students in matching black shirts, gathered around the robot in the school shop and looking up at the camera.",
+   "position": "50% 55%",
+   "caption": "The program in the shop, with the robot in the middle."
+  }
+ },
+ "whatWeDo": {
+  "label": "What we do",
+  "cards": [
+   {
+    "title": "FRC 4069",
+    "line": "Run a full-size competition robot team: build, code, drive, scout, lead.",
+    "href": "/frc-4069",
+    "photo": {
+     "file": "38-frc-2023-robot-action.jpg",
+     "alt": "Team 4069's robot on the field at a 2023 competition, its purple arm reaching out over the bumper marked 4069.",
+     "position": "50% 45%"
+    },
+    "meta": "Grades 11 and 12 · one full-size robot a season"
+   },
+   {
+    "title": "EDIT (Grade 9)",
+    "subtitle": "Engineering, Design, and Innovative Technology",
+    "logo": "edit",
+    "line": "Where everyone starts: CAD, 3D printing, wiring and building your first robot.",
+    "href": "/edit",
+    "photo": {
+     "file": "22-edit-students-mini-robot-bench.jpg",
+     "alt": "Two Grade 9 students at a workbench assembling small robot kits, with chassis parts and wiring laid out in front of them.",
+     "position": "50% 0%"
+    },
+    "meta": "Grade 9 class · where everyone starts"
+   },
+   {
+    "title": "FTC",
+    "line": "Compete on one of our six FTC teams and learn to own a robot from design to drive.",
+    "href": "/ftc",
+    "photo": {
+     "file": "61-ftc-students-working-on-22309.jpg",
+     "alt": "FTC students in safety glasses, purple EDIT shirts and black Lo-Ellen Robotics hoodies gathered around robot 22309 on a workbench.",
+     "position": "50% 25%"
+    },
+    "meta": "Grade 10 and up · six teams this season"
+   }
+  ],
+  "heading": "EDIT, FTC and FRC 4069."
+ },
+ "growth": {
+  "label": "How students grow",
+  "heading": "What happens over four years?",
+  "_sources": "Grade pathway, SHSM, EDIT Lab, \"every student gets a real role\": 2026 sponsorship package, pages 4, 5 and 9. Grade 11 = FTC, FRC and SHSM; Grade 12 = FRC leadership and SHSM; some graduates return as mentors: confirmed by the team (Oct 2026). FRC roles (build, code, drive, scout, lead): Phase 1 brief. Six FTC teams in 2025–26: confirmed by the team (Oct 2026). End-of-year lines for Grades 9–11 and Grade 12 students in photo 88: confirmed by the team (Oct 2026).",
+  "stages": [
+   {
+    "tab": "9",
+    "tabLabel": "Grade",
+    "name": "Grade 9 · EDIT",
+    "body": "Every student starts in the Grade 9 EDIT class: Engineering, Design, and Innovative Technology. You learn CAD, 3D printing and wiring by building your first robot from a kit. By the end of the year, you can design a part in CAD, wire a basic circuit and build a working mini robot.",
+    "photo": {
+     "file": "21-edit-grade9-classroom-building.jpg",
+     "position": "50% 55%",
+     "alt": "Grade 9 students at classroom desks assembling small robot kits from trays of parts, laptops open beside them.",
+     "caption": "Grade 9 EDIT class, building robot kits from trays of parts."
+    }
+   },
+   {
+    "tab": "10",
+    "tabLabel": "Grade",
+    "name": "Grade 10 · FTC",
+    "body": "Students join one of our six FTC teams, small groups that design, build, code and drive their own robot through a FIRST Tech Challenge season. Every student, whatever their experience, gets a real role, from the drive team to managing a social media account for the EDIT program. By the end of the year, you've competed on an FTC team and own one part of the robot, like the drivetrain, code or outreach.",
+    "photo": {
+     "file": "64-ftc-team-holding-16415-robot.jpg",
+     "position": "50% 30%",
+     "alt": "An FTC team in maroon EDIT hoodies smiling and holding up their robot, numbered 16415, at a competition.",
+     "caption": "16415 holding up their robot at a competition."
+    }
+   },
+   {
+    "tab": "11",
+    "tabLabel": "Grade",
+    "name": "Grade 11 · FTC, FRC and SHSM",
+    "body": "Grade 11 students step up on their FTC team or join FRC 4069, the full-size competition robot team. They also start the Specialist High Skills Major, which adds hands-on training and work experience with industry sponsors. By the end of the year, you lead a subsystem or area and help teach the newer students on your team.",
+    "photo": {
+     "file": "46-darts-trades-shop-build.jpg",
+     "position": "50% 40%",
+     "alt": "Students using a drill and hand tools to assemble an aluminium robot frame on a shop workbench.",
+     "caption": "Putting an aluminium robot frame together in the shop."
+    }
+   },
+   {
+    "tab": "12",
+    "tabLabel": "Grade",
+    "name": "Grade 12 · FRC leadership and SHSM",
+    "body": "Grade 12 students lead FRC 4069 across building, coding, driving, scouting and running the team. They finish the Specialist High Skills Major and help teach the students coming up behind them.",
+    "photo": {
+     "file": "88-partners-gene-haas-scholarship-2025.jpg",
+     "alt": "Grade 12 students and two mentors in matching blue shop shirts standing behind two robots, two students holding a Gene Haas Foundation scholarship cheque.",
+     "caption": "Grade 12 students and mentors with the Gene Haas Foundation CNC scholarship, June 2025."
+    }
+   },
+   {
+    "tab": "Alumni",
+    "tabLabel": "After",
+    "name": "Alumni mentors",
+    "body": "Some graduates come back as mentors, so what they learned stays with the program. Older students teaching younger ones is how the program keeps what it learns.",
+    "photo": {
+     "file": "58-alumni-graduates.jpg",
+     "position": "50% 35%",
+     "alt": "Lo-Ellen Robotics graduates in purple caps and gowns, smiling together with a mentor at graduation.",
+     "caption": "Robotics grads on graduation day."
+    }
+   }
+  ],
+  "closing": {
+   "line": "Knowledge shouldn't graduate.",
+   "sub": [
+    "In the shop, senior students teach the younger ones: how to use the tools and machines, how a part gets made, and why the robot is designed the way it is.",
+    "Each year the students who learned it pass it on to the next group, so the team's skills stay with the program after the seniors graduate. Some graduates come back as mentors and keep teaching."
+   ],
+   "photo": {
+    "file": "89-succession-student-teaching-group-shop.jpg",
+    "position": "50% 70%",
+    "alt": "A student in the shop holding up a machined part and explaining it to a group of students gathered around a workbench.",
+    "caption": "A senior walks younger students through a part machined for the robot."
+   }
+  }
+ },
+ "buildTeaser": {
+  "label": "How we build",
+  "heading": "There isn't one way to build a robot.",
+  "body": "Every student finds a role. Some design, some code, some machine parts, some tell the team's story, and some call the strategy.",
+  "cta": "Explore the roles",
+  "href": "/frc-4069#how-we-build",
+  "_note": "Role names and 'You'll like this if…' lines come from build.roles below (also used on the FRC 4069 page)."
+ },
+ "build": {
+  "label": "How we build",
+  "heading": "There isn't one way to build a robot.",
+  "_sources": "Role details, tags and \"You'll like this if\" lines: provided by the team (Oct 2026). EDIT Lab equipment, \"Fail Faster\", social media and skilled-trades focus: 2026 sponsorship package, pages 2, 4 and 9.",
+  "roles": [
+   {
+    "name": "Design",
+    "body": "Design students model the robot in Fusion 360, then prototype and 3D print parts to test how each mechanism fits and moves. The EDIT Lab's CAD computers, 3D printers and CNC machines turn those designs into real parts.",
+    "tags": [
+     "Fusion 360",
+     "3D printing",
+     "Prototyping",
+     "CAD drawings"
+    ],
+    "likeIf": "You'll like this if you like sketching ideas and figuring out how things fit together.",
+    "photo": {
+     "file": "23-darts-design-cad-laptop-ftc.jpg",
+     "position": "50% 50%",
+     "alt": "A laptop showing a red robot design in CAD software, beside a red robot on the table.",
+     "caption": "CAD on the laptop, robot on the table."
+    }
+   },
+   {
+    "name": "Automation",
+    "body": "Automation students program the robot in Java, wire its electronics and add sensors and vision so it can run autonomous routines. In keeping with the team's \"Fail Faster\" approach, most of the work happens on the robot itself: test, debug, test again.",
+    "tags": [
+     "Java",
+     "Electrical",
+     "Sensors",
+     "Vision"
+    ],
+    "likeIf": "You'll like this if you like making things move on their own.",
+    "photo": {
+     "_todo": "TODO: swap for a photo of a student programming the robot (the team will send one).",
+     "file": "25-darts-automation-arduino.jpg",
+     "position": "50% 50%",
+     "alt": "A student at a workbench with an Arduino board, a breadboard and a tangle of coloured jumper wires connected to a small robot.",
+     "caption": "Wiring an Arduino and a breadboard to a small robot."
+    }
+   },
+   {
+    "name": "Reach",
+    "body": "Reach students run the team's outreach, community events and social media, and work with the sponsors who make each season possible. They also teach younger students and tell the team's story.",
+    "tags": [
+     "Demos",
+     "Sponsorship",
+     "Media",
+     "Mentoring"
+    ],
+    "likeIf": "You'll like this if you like talking to people and telling the team's story.",
+    "photo": {
+     "file": "49-outreach-skilled-trades-teaching.jpg",
+     "position": "50% 10%",
+     "alt": "A Lo-Ellen Robotics student showing a visitor how a robot controller works at a skilled trades booth.",
+     "caption": "Showing a visitor how the controller works at a skilled trades booth."
+    }
+   },
+   {
+    "name": "Trades",
+    "body": "Trades students machine real robot parts on CNC machines, the lathe and the mill, and handle fabrication in the shop, with shop safety first. It's hands-on work that builds the skills Northern Ontario's skilled trades need.",
+    "tags": [
+     "CNC",
+     "Lathe",
+     "Fabrication",
+     "Haas machines"
+    ],
+    "likeIf": "You'll like this if you like making real parts with your hands.",
+    "photo": {
+     "file": "85-darts-trades-haas-cnc-lathe.jpg",
+     "position": "50% 8%",
+     "alt": "A student working at a Haas CNC lathe in the school shop.",
+     "caption": "Running the Haas CNC lathe in the school shop."
+    }
+   },
+   {
+    "name": "Systems & Strategy",
+    "body": "Systems and strategy students scout matches, track data and study the game rules to plan how the team plays. During competition they keep the drive team in sync and help make the call.",
+    "tags": [
+     "Scouting",
+     "Data",
+     "Strategy",
+     "Drive team"
+    ],
+    "likeIf": "You'll like this if you like reading the game and making the call.",
+    "photo": {
+     "file": "83-detail-4069-hoodie-watching-match.jpg",
+     "alt": "A student in a black 4069 hoodie, seen from behind, watching a match with robots on the field ahead.",
+     "caption": "Watching a match from the edge of the field."
+    }
+   }
+  ]
+ },
+ "beyond": {
+  "label": "Beyond the shop",
+  "heading": "Robotics shouldn't depend on where a student lives.",
+  "body": "Through the Think Trades Trailer, we bring hands-on STEM to schools across Northern Ontario's largest school board. Our Grade 7/8 FIRST curriculum helps younger students build and program robots before they ever reach high school.",
+  "_sources": "Think Trades Trailer (41 schools) and Grade 7/8 FIRST curriculum (100+ students each year): 2026 sponsorship package, page 5. Sudbury FTC qualifiers hosted for five years, starting with a remote event in 2021: confirmed by the team (Oct 2026).",
+  "stats": [
+   {
+    "value": 41,
+    "label": "schools reached by the Think Trades Trailer"
+   },
+   {
+    "value": 100,
+    "suffix": "+",
+    "label": "Grade 7/8 students building robots each year"
+   }
+  ],
+  "tiles": [
+   {
+    "caption": "Kids crowding around our robots at a skilled trades fair.",
+    "photo": {
+     "file": "50-outreach-trades-fair-crowd.jpg",
+     "alt": "A crowd of kids gathered around Lo-Ellen's robots at a busy skilled trades fair.",
+     "position": "50% 45%"
+    }
+   },
+   {
+    "caption": "The school sign for the Sudbury FTC tournament at Lo-Ellen. We've hosted Sudbury's FTC qualifiers for five years, starting with a remote event in 2021.",
+    "photo": {
+     "file": "52-community-ftc-tournament-sign.jpg",
+     "alt": "The Lo-Ellen Park Secondary School sign reading: Robots at Lo-Ellen, FIRST Tech Challenge Sudbury tournament, all welcome.",
+     "position": "35% 50%"
+    }
+   },
+   {
+    "caption": "On an industry site tour in coveralls, hard hats and safety glasses.",
+    "photo": {
+     "file": "10-industry-site-tour.jpg",
+     "alt": "A group of students in orange coveralls, hard hats and safety glasses on an industry site tour, giving a thumbs up.",
+     "position": "50% 45%"
+    }
+   }
+  ]
+ },
+ "storyTeaser": {
+  "label": "Our story",
+  "heading": "It started with two students.",
+  "body": "Lo-Ellen Robotics started in 2012 with two students and one FRC team. Since then, FRC 4069 has qualified for the FIRST Championship, also called Worlds, six times.",
+  "cta": "Read our story",
+  "href": "/our-story",
+  "_sources": "Championship years and cities: team robot poster (photo 16) and the verified list in PHASE-1-PROMPT.md. Qualified 6 times, 2026 qualified but did not attend: confirmed by the team (Oct 13 2026).",
+  "photo": {
+   "file": "35-frc-2023-championship-team-houston.jpg",
+   "alt": "The 2023 Lo-Ellen Robotics team in black team shirts posing together inside the FIRST Championship arena in Houston.",
+   "caption": "The 2023 team at the FIRST Championship in Houston. The game that year was CHARGED UP."
+  }
+ },
+ "partners": {
+  "label": "Partners",
+  "heading": "These partnerships make the program possible.",
+  "_sources": "Scholarship: cheque in photo 88 (Lo-Ellen Park S.S., $30,000 USD, June 12, 2025, memo 'CNC Scholarship', Gene Haas) and the foundation's sign in the same photo ('Scholarships for CNC technology'). Ways to help: 2026 sponsorship package p.11. The package has no wording about this scholarship and no sponsor logo files.",
+  "feature": {
+   "kicker": "Gene Haas Foundation",
+   "title": "A $30,000 scholarship for CNC technology",
+   "body": "On June 12, 2025, the Gene Haas Foundation presented Lo-Ellen Park Secondary School with a $30,000 USD scholarship for CNC technology: the same kind of machining students learn in the shop, where robot parts are cut on Haas machines.",
+   "photo": {
+    "file": "85-darts-trades-haas-cnc-lathe.jpg",
+    "alt": "A student working at a Haas CNC lathe in the school shop.",
+    "caption": "The Haas CNC lathe in the school shop, where students machine robot parts."
+   }
+  },
+  "helpHeading": "How partners help",
+  "help": [
+   {
+    "title": "Funding",
+    "line": "Materials, equipment, travel and competition registration fees."
+   },
+   {
+    "title": "Services and materials",
+    "line": "Printing, design, manufacturing, and discounted or donated resources."
+   },
+   {
+    "title": "Mentorship",
+    "line": "Professional time and insight, so students learn from people in the field."
+   }
+  ],
+  "_logos_todo": "TODO: sponsor logos. The 2026 sponsorship package has no sponsor logo files. Add each as { \"name\": \"Sponsor\", \"file\": \"logo.svg\", \"href\": \"https://...\" } with the file in src/assets/logos/sponsors/. The logo row stays hidden while this list is empty.",
+  "logos": []
+ },
+ "join": {
+  "label": "Join us",
+  "heading": "Build what comes next.",
+  "_sources": "Contact (Dan Monti, Lead Mentor, montid@rainbowschools.ca): images/Contacts.jpg, supplied by the team. The sponsorship package has no contact email. Grade 9 EDIT start: package p.5. Ways to help: package p.11.",
+  "_todo": "TODO: if the program gets a general email address, replace contact.email below. TODO: link 'Join as a student' to the real sign-up/course page once it exists.",
+  "contact": {
+   "name": "Dan Monti",
+   "role": "Lead Mentor",
+   "email": "montid@rainbowschools.ca"
+  },
+  "photo": {
+   "file": "90-team-all-robots-outside.jpg",
+   "alt": "The Lo-Ellen Robotics team standing outside the school with all of its FRC and FTC robots lined up in front of them.",
+   "caption": "The team outside the school with its robots."
+  },
+  "options": [
+   {
+    "title": "Join as a student",
+    "line": "Start in Grade 9 EDIT at Lo-Ellen Park, then grow into FTC and FRC 4069.",
+    "cta": "Ask about joining",
+    "subject": "Joining Lo-Ellen Robotics"
+   },
+   {
+    "title": "Sponsor the program",
+    "line": "Fund materials and travel, donate services, or ask for our 2026 sponsorship package.",
+    "cta": "Ask about sponsoring",
+    "subject": "Sponsoring Lo-Ellen Robotics"
+   },
+   {
+    "title": "Mentor or come back as alumni",
+    "line": "Share your time and expertise with students in the shop and at events.",
+    "cta": "Ask about mentoring",
+    "subject": "Mentoring with Lo-Ellen Robotics"
+   }
+  ]
+ }
+}

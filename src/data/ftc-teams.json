@@ -1,0 +1,64 @@
+{
+  "_readme": "Lo-Ellen's six FTC teams competing in 2025–26 (confirmed by the team, Oct 2026), from the 2026 sponsorship package (page 8). Team numbers for EDIT Purple and EDIT Grey confirmed by the team. Shown on the FTC page (/ftc). A robot photo is only attached when the team number is clearly visible on the robot.",
+  "teams": [
+    {
+      "number": 16415,
+      "name": "EDIT Black",
+      "formerly": "Team Crimson",
+      "colour": "#1a1916",
+      "focus": "Sustainability through environmental preservation, mentorship, and promoting balance in mental health.",
+      "photo": {
+        "file": "64-ftc-team-holding-16415-robot.jpg",
+        "alt": "An FTC team in maroon EDIT hoodies smiling and holding up robot 16415 at a competition.",
+        "position": "50% 45%"
+      }
+    },
+    {
+      "number": 22309,
+      "name": "EDIT Purple",
+      "colour": "#5b2a86",
+      "focus": "Bridging the gap between STEM and sports through outreach and leadership.",
+      "photo": {
+        "file": "60-ftc-22309-robot-on-field.jpg",
+        "alt": "Robot 22309, its number lit in purple on the side, on the field during a match.",
+        "position": "55% 60%"
+      }
+    },
+    {
+      "number": 22298,
+      "name": "EDIT Sunflower",
+      "colour": "#f2b705",
+      "focus": "Making STEM accessible for everyone no matter their ethnicity, gender, or religion.",
+      "photo": null,
+      "_todo": "TODO: team photo (send one with the team number visible)."
+    },
+    {
+      "number": 22310,
+      "name": "EDIT Saffron",
+      "colour": "#e8792b",
+      "focus": "Building a stronger healthcare system in Northern Ontario through STEM.",
+      "photo": {
+        "file": "56-ftc-22310-robot.jpg",
+        "alt": "Robot 22310, with orange parts and its number on the side.",
+        "position": "60% 55%"
+      }
+    },
+    {
+      "number": 18960,
+      "name": "EDIT Blue",
+      "colour": "#1f4fa3",
+      "focus": "Building a STEM community where everyone has a place to begin, an opportunity to grow, and a chance to inspire the next generation.",
+      "photo": null,
+      "_todo": "TODO: team photo (send one with the team number visible)."
+    },
+    {
+      "number": 20105,
+      "name": "EDIT Grey",
+      "colour": "#8c8a85",
+      "focus": "Creating an inclusive STEM environment where everyone is given an equal opportunity to learn.",
+      "photo": null,
+      "_todo": "TODO: team photo (send one with the team number visible)."
+    }
+  ],
+  "_photo_help": "To add or swap a team photo: copy the file into src/assets/photos/, then set that team's \"photo\" to { \"file\": \"name.jpg\", \"alt\": \"what's happening in the photo\", \"position\": \"50% 50%\" }. Photos show as squares; \"position\" picks which part stays in view (first number = left/right, second = top/bottom). Use \"photo\": null to show the team-colour placeholder instead."
+}

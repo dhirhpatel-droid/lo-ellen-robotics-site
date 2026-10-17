@@ -1,0 +1,314 @@
+---
+// Section 4: How students grow. A Grade 9 → alumni path; pick a stage to see its photo and line.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const g = home.growth;
+---
+<section id="how-students-grow" class="growth on-paper" aria-labelledby="growth-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="growth-title">{g.heading}</h2>
+    </header>
+
+    <div class="path" data-tabs data-reveal>
+      <div class="rail" role="tablist" aria-label="Stages from Grade 9 to alumni">
+        {g.stages.map((s, i) => (
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            id={`growth-tab-${i}`}
+            aria-controls={`growth-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="node" aria-hidden="true"></span>
+            <span class="kicker">{s.tabLabel}</span>
+            <span class="num">{s.tab}</span>
+            {/* Screen readers hear the full stage name, starting with the visible text */}
+            <span class="visually-hidden">{s.name.replace(`${s.tabLabel} ${s.tab}`, '').replace(/^Alumni/, '')}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="tab-panels">
+        {g.stages.map((s, i) => (
+          <div class="panel" role="tabpanel" id={`growth-panel-${i}`} aria-labelledby={`growth-tab-${i}`} tabindex="0">
+            <figure class="panel-photo">
+              <Photo photo={s.photo} sizes="(min-width: 60rem) 52vw, 100vw" widths={[480, 800, 1200]} />
+              <figcaption>{s.photo.caption}</figcaption>
+            </figure>
+            <div class="panel-text">
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.body}</p>
+              </div>
+              <button type="button" class="next" data-tab-next>
+                {i < g.stages.length - 1 ? `Next: ${g.stages[i + 1].name}` : `Back to ${g.stages[0].name}`}
+                <Chevron />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="closing" data-reveal>
+      <figure class="closing-photo">
+        <Photo photo={g.closing.photo} sizes="(min-width: 88rem) 50rem, (min-width: 60rem) 56vw, 100vw" widths={[480, 800, 1200, 1600]} />
+        <figcaption>{g.closing.photo.caption}</figcaption>
+      </figure>
+      <div class="closing-text">
+        <p class="closing-line">{g.closing.line}</p>
+        {g.closing.sub.map((para) => <p class="closing-sub">{para}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .growth {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .head {
+    margin-bottom: var(--space-l);
+  }
+  h2 {
+    max-width: 18ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+
+  /* ---- The rail: five stops on one line; the path so far is drawn in ink ---- */
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: var(--space-l);
+  }
+  .path:not(.tabs-ready) .rail {
+    display: none; /* without JavaScript, every stage is listed below instead */
+  }
+  .stage-tab {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.1rem;
+    padding: var(--space-m) var(--space-2xs) var(--space-2xs) 0;
+    border: 0;
+    border-top: 2px solid var(--rule-light);
+    background: none;
+    color: var(--graphite);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* Stages already passed are drawn in ink, up to the selected stop. */
+  .stage-tab:has(~ [aria-selected='true']) {
+    border-top-color: var(--ink);
+  }
+  .node {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--graphite);
+    border-radius: 50%;
+    background: var(--paper);
+    transition:
+      background-color var(--dur-quick) ease,
+      border-color var(--dur-quick) ease;
+  }
+  .stage-tab:has(~ [aria-selected='true']) .node {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .stage-tab[aria-selected='true'] .node {
+    border-color: var(--ink);
+    background: var(--bumper-yellow);
+  }
+  .kicker {
+    font-size: var(--step--1);
+    line-height: 1.2;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1rem + 2.6vw, 3.2rem);
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: 1;
+  }
+  .stage-tab[aria-selected='true'],
+  .stage-tab:hover {
+    color: var(--ink);
+  }
+  .stage-tab:focus-visible {
+    outline-offset: 4px;
+  }
+
+  /* ---- Stage panel: photo + caption beside the stage text, one unit ---- */
+  .path:not(.tabs-ready) .panel + .panel {
+    margin-top: var(--space-xl);
+  }
+  .panel {
+    display: grid;
+    gap: var(--space-m) var(--space-xl);
+    align-items: start;
+  }
+  .panel:focus-visible {
+    outline-offset: 6px;
+  }
+  /* Photos keep their natural shape: nothing is cropped. */
+  .panel-photo,
+  .closing-photo {
+    margin: 0;
+  }
+  .panel-photo :global(img),
+  .closing-photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    max-width: var(--measure);
+    margin-top: var(--space-xs);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  /* Text runs the full height of the photo unit: stage text at the top, "Next" at the bottom. */
+  .panel-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-l);
+    height: 100%;
+    padding-top: var(--space-s);
+    border-top: 2px solid var(--ink);
+  }
+  .next {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    align-self: flex-start;
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-quick) ease,
+      color var(--dur-quick) ease;
+  }
+  .next:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .next :global(.chevron) {
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+  .path:not(.tabs-ready) .next {
+    display: none;
+  }
+  h3 {
+    font-size: var(--step-3);
+    font-stretch: 92%;
+  }
+  .panel-text p {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  @media (min-width: 60rem) {
+    /* On desktop the figure shrinks to its photo, so the caption is exactly as wide as the photo. */
+    .panel-photo,
+    .closing-photo {
+      display: table;
+    }
+    figcaption {
+      display: table-caption;
+      caption-side: bottom;
+    }
+    /* Same height for every stage photo; each keeps its own width. The text takes the rest. */
+    .panel {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .panel-photo :global(img) {
+      width: auto;
+      height: min(34rem, 62vh);
+      max-width: 50vw;
+      object-fit: contain;
+    }
+  }
+
+  /* ---- Closing line ---- */
+  /* Photo on the left at a wide 5:4 frame (the ceiling is trimmed; everyone in the group stays in),
+     text on the right starting level with the top of the photo. */
+  .closing {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 2px solid var(--ink);
+  }
+  .closing-photo :global(img) {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+  .closing-line {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 4rem);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .closing-sub {
+    max-width: var(--measure);
+    margin-top: var(--space-m);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .closing-sub + .closing-sub {
+    margin-top: var(--space-s);
+  }
+  @media (min-width: 60rem) {
+    .closing {
+      grid-template-columns: 7fr 5fr;
+    }
+    .closing-photo {
+      display: block;
+    }
+    .closing-photo figcaption {
+      display: block;
+    }
+    .closing-line {
+      margin-top: -0.1em;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .stage-tab {
+      padding-right: 0;
+    }
+    .kicker {
+      font-size: 0.75rem;
+    }
+  }
+</style>

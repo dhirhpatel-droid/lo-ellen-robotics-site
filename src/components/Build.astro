@@ -1,0 +1,266 @@
+---
+// Section 5: How we build. Five roles. Pick one to crossfade its photo, description,
+// skill tags and "You'll like this if…" line. On desktop the role list and the
+// photo card are one unit: same height, aligned top and bottom.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const b = home.build;
+---
+<section id="how-we-build" class="build" aria-labelledby="build-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="build-title">{b.heading}</h2>
+    </header>
+
+    <div class="roles" data-tabs data-reveal>
+      <div class="role-list" role="tablist" aria-label="Roles on the team">
+        {b.roles.map((r, i) => (
+          <button
+            type="button"
+            class="role-tab"
+            role="tab"
+            id={`build-tab-${i}`}
+            aria-controls={`build-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <Chevron class="role-marker" />
+            <span>{r.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="tab-panels">
+        {b.roles.map((r, i) => (
+          <div class="card" role="tabpanel" id={`build-panel-${i}`} aria-labelledby={`build-tab-${i}`} tabindex="0">
+            <figure class="card-photo">
+              <Photo photo={r.photo} sizes="(min-width: 60rem) 60vw, 100vw" widths={[480, 800, 1200]} />
+              <figcaption>{r.photo.caption}</figcaption>
+            </figure>
+            <div class="card-text">
+              <h3>{r.name}</h3>
+              <p class="desc">{r.body}</p>
+              <div class="aside">
+                <ul class="tags" aria-label="Skills and tools">
+                  {r.tags.map((t) => <li>{t}</li>)}
+                </ul>
+                <p class="like">{r.likeIf}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .build {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .head {
+    margin-bottom: var(--space-l);
+  }
+  h2 {
+    max-width: 16ch;
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+
+  .roles {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .roles:not(.tabs-ready) .role-list {
+    display: none; /* without JavaScript, every role is listed as its own card instead */
+  }
+  .roles:not(.tabs-ready) .card + .card {
+    margin-top: var(--space-l);
+  }
+
+  /* ---- Role picker: wrapping chips on phones, a full-height index on desktop ---- */
+  .role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+  .role-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule-dark);
+    background: none;
+    color: var(--fog);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      color var(--dur-quick) ease,
+      border-color var(--dur-quick) ease;
+  }
+  .role-tab :global(.role-marker) {
+    display: none;
+  }
+  .role-tab:hover,
+  .role-tab[aria-selected='true'] {
+    color: var(--paper);
+  }
+  .role-tab[aria-selected='true'] {
+    border-color: var(--bumper-yellow);
+  }
+
+  /* ---- Card. Photos keep their natural shape: nothing is cropped. ---- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--shop-floor);
+  }
+  .card:focus-visible {
+    outline-offset: 4px;
+  }
+  .card-photo {
+    margin: 0;
+  }
+  .card-photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    padding: var(--space-xs) var(--space-m) 0;
+    color: var(--fog);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  .card-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-m);
+  }
+  h3 {
+    font-size: var(--step-2);
+    font-stretch: 92%;
+  }
+  /* The selected tab already names the role; keep the heading for screen readers
+     and for the no-JavaScript list. */
+  .tabs-ready h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .desc {
+    max-width: var(--measure);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.55;
+  }
+  .aside {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--rule-dark);
+    color: var(--text-dark);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .like {
+    max-width: var(--measure);
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--bumper-yellow);
+    color: var(--paper);
+    font-size: var(--step-read);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 60rem) {
+    .roles {
+      grid-template-columns: 3fr 9fr;
+      align-items: stretch;
+      gap: var(--space-l);
+    }
+    /* The list stretches to the card's height; each role gets an equal row. */
+    .role-list {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .role-tab {
+      flex: 1;
+      justify-content: flex-start;
+      gap: 0.4em;
+      min-height: 0;
+      padding: 0 0 0 0.1rem;
+      border: 0;
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: var(--step-2);
+      font-weight: 750;
+      font-stretch: 92%;
+      text-align: left;
+    }
+    .role-tab[aria-selected='true'] {
+      border-color: var(--rule-dark);
+    }
+    .role-tab :global(.role-marker) {
+      display: inline-block;
+      color: var(--bumper-yellow);
+      opacity: 0;
+      transform: translateX(-0.3em);
+      transition:
+        opacity var(--dur-quick) ease,
+        transform var(--dur-quick) var(--ease-out);
+    }
+    .role-tab[aria-selected='true'] :global(.role-marker) {
+      opacity: 1;
+      transform: none;
+    }
+    /* Photo on the left at one fixed height (its own width), text on the right:
+       description at the top, tags and "You'll like this if…" pinned to the bottom. */
+    .card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      height: 100%;
+    }
+    .card-photo {
+      display: table;
+    }
+    .card-photo :global(img) {
+      width: auto;
+      height: min(31rem, 58vh);
+      max-width: 34vw;
+      object-fit: contain;
+    }
+    figcaption {
+      display: table-caption;
+      caption-side: bottom;
+      padding: var(--space-xs) var(--space-s) var(--space-s);
+    }
+    .card-text {
+      justify-content: space-between;
+      padding: var(--space-l);
+    }
+  }
+</style>

@@ -1,0 +1,399 @@
+---
+// Homepage hero. Three layouts, picked by hero.variant in src/data/home.json:
+//   "overlay": full-width photo with the robot sharp on the right, big text on a dark fade on the left.
+//   "patch": the photo fills the screen; the text sits in a small solid panel, bottom-left.
+//   "strip": the photo is shown clear on top; the text sits in a black strip underneath.
+// Either way the photo is never darkened, and its caption names what's in it.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const h = home.hero;
+const variant = ['strip', 'overlay'].includes(h.variant) ? h.variant : 'patch';
+---
+<section class:list={['hero', `hero--${variant}`]} aria-labelledby="hero-title">
+  <div class="media">
+    <Photo photo={h.photo} sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} priority class="hero-photo" />
+    {/* Extra photos for one slow crossfade. A <template> isn't downloaded by the browser,
+        so these only load when the script adds them after the page has loaded. */}
+    <template data-hero-slides>
+      {h.slides.map((photo) => (
+        <div class="slide" data-caption={photo.caption}>
+          <Photo photo={{ ...photo, alt: '' }} sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
+        </div>
+      ))}
+    </template>
+    <div class="slides" data-hero-slides-target></div>
+    <p class="photo-caption" data-hero-caption aria-live="off">{h.photo.caption}</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-inner">
+      <p class="patch">
+        <span class="visually-hidden">FRC Team {h.numerals}</span>
+        <span class="patch-mark" aria-hidden="true"><Chevron /><span>{h.numerals}</span></span>
+        <span class="patch-label">{h.label}</span>
+      </p>
+      <h1 id="hero-title">{h.headline}</h1>
+      <p class="subline">{h.subline}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={h.primary.href}>{h.primary.label}</a>
+        <a class="btn btn-ghost" href={h.secondary.href}>{h.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--field-black);
+    color: var(--paper);
+    overflow: hidden;
+  }
+
+  /* ---- Photo (shared) ---- */
+  .media {
+    position: relative;
+    overflow: hidden;
+  }
+  .media :global(picture),
+  .media :global(img),
+  .slides,
+  .media :global(.slide) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* One motion moment: the photo starts soft and racks into focus on load, ending sharp. */
+  .media :global(.hero-photo) {
+    animation: focus-pull 1.8s var(--ease-out) 0.1s both;
+  }
+  @keyframes focus-pull {
+    from {
+      filter: blur(18px);
+      transform: scale(1.06);
+    }
+  }
+  .media :global(.hero-photo.is-settled) {
+    animation: none;
+  }
+  .media :global(.slide) {
+    opacity: 0;
+    transition: opacity 2.4s ease-in-out;
+  }
+  .media :global(.slide.is-in) {
+    opacity: 1;
+  }
+  .photo-caption {
+    position: absolute;
+    z-index: 2;
+    padding: 0.3rem 0.6rem;
+    background: var(--field-black);
+    color: var(--paper);
+    font-size: var(--step--1);
+    line-height: 1.3;
+    transition: opacity 0.6s ease;
+  }
+  .photo-caption.is-changing {
+    opacity: 0;
+  }
+
+  /* ---- The patch: a small, deliberate team mark, not a headline ---- */
+  .patch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin: 0 0 var(--space-m);
+  }
+  .patch-mark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25em;
+    padding: 0.3em 0.55em 0.25em;
+    border: 1.5px solid var(--bumper-yellow);
+    font-family: var(--font-brand);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .patch-mark :global(.chevron) {
+    color: var(--bumper-yellow);
+  }
+  .patch-mark :global(.chevron-glyph) {
+    height: 0.725em;
+  }
+  .patch-label {
+    color: #dcd8cd;
+    font-size: var(--step--1);
+    line-height: 1.3;
+  }
+
+  h1 {
+    max-width: 17ch;
+    font-size: var(--step-3);
+    font-weight: 750;
+    font-stretch: 92%;
+    line-height: 1.04;
+  }
+  .subline {
+    max-width: 40ch;
+    margin-top: var(--space-s);
+    color: #dcd8cd;
+    font-size: var(--step-read);
+    line-height: 1.5;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-m);
+  }
+  @media (max-width: 30rem) {
+    .actions .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ================= Option A: patch ================= */
+  .hero--patch {
+    display: grid;
+    min-height: max(38rem, 100svh);
+  }
+  .hero--patch .media {
+    grid-area: 1 / 1;
+  }
+  .hero--patch .panel {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 1;
+    padding: 0 var(--gutter) var(--gutter);
+  }
+  .hero--patch .panel-inner {
+    max-width: 34rem;
+    padding: var(--space-m) var(--space-m) var(--space-l);
+    background: var(--field-black);
+  }
+  .hero--patch .photo-caption {
+    top: calc(var(--nav-height) + var(--space-s));
+    right: var(--gutter);
+  }
+  /* Phones: photo on top, panel underneath, so the panel never covers the robot */
+  @media (max-width: 40rem) {
+    .hero--patch {
+      min-height: 0;
+    }
+    .hero--patch .media {
+      grid-area: auto;
+      height: 58svh;
+      min-height: 20rem;
+    }
+    .hero--patch .panel {
+      grid-area: auto;
+      padding: 0;
+    }
+    .hero--patch .panel-inner {
+      max-width: none;
+      padding: var(--space-m) var(--gutter) var(--space-l);
+    }
+  }
+
+  /* ================= Option B: strip ================= */
+  /* The photo runs edge to edge across the screen; the text sits in a black strip below.
+     Phones: a 4:3 box, a touch taller than the photo, so the robot sits above the caption.
+     Wider screens: the box is a little shorter than 3:2, so only a thin band top and bottom is trimmed. */
+  .hero--strip .media {
+    aspect-ratio: 4 / 3;
+    margin-top: var(--nav-height);
+  }
+  @media (min-width: 40rem) {
+    .hero--strip .media {
+      aspect-ratio: auto;
+      height: clamp(22rem, 80svh, 60rem);
+      margin-top: 0;
+    }
+  }
+  .hero--strip .photo-caption {
+    left: var(--gutter);
+    bottom: 0;
+  }
+  .hero--strip .panel {
+    border-top: 4px solid var(--bumper-yellow);
+  }
+  .hero--strip .panel-inner {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-l) var(--gutter) var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .hero--strip .panel-inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'patch h1 sub'
+        'patch h1 actions';
+      gap: 0 var(--space-xl);
+      align-items: start;
+    }
+    .hero--strip .patch {
+      grid-area: patch;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 13rem;
+    }
+    .hero--strip h1 {
+      grid-area: h1;
+    }
+    .hero--strip .subline {
+      grid-area: sub;
+      margin-top: 0.3rem;
+    }
+    .hero--strip .actions {
+      grid-area: actions;
+    }
+  }
+
+  /* ================= Option C: overlay ================= */
+  /* The whole photo is always shown, uncropped (so the photographer's ©Art233 mark stays visible).
+     Phones: stacked. Photo under the menu, caption, then the text; nothing sits on the robot.
+     Desktop: the photo fills the right three-quarters at its own 3:2 shape, robot sharp; a dark fade
+     from the left holds the headline and buttons. */
+  .hero--overlay {
+    display: grid;
+  }
+  .hero--overlay .media {
+    aspect-ratio: 3 / 2;
+    margin-top: var(--nav-height);
+  }
+  /* Phones: small chip in the photo's bottom-left corner, below the robot and clear of the watermark */
+  .hero--overlay .photo-caption {
+    left: 0;
+    bottom: 0;
+    max-width: 62%;
+    font-size: 0.8125rem;
+  }
+  .hero--overlay .panel {
+    z-index: 2;
+  }
+  .hero--overlay .panel-inner {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-l) var(--gutter) var(--space-xl);
+  }
+  .hero--overlay h1 {
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 7rem);
+    font-weight: 800;
+    font-stretch: 88%;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .hero--overlay .subline {
+    max-width: 36ch;
+    margin-top: var(--space-m);
+    color: var(--paper);
+    font-size: var(--step-1);
+  }
+  .hero--overlay .actions {
+    margin-top: var(--space-l);
+  }
+  @media (min-width: 60rem) {
+    .hero--overlay {
+      min-height: min(100svh, 56rem);
+      align-items: end;
+    }
+    .hero--overlay .media,
+    .hero--overlay .panel {
+      grid-area: 1 / 1;
+    }
+    .hero--overlay .media {
+      margin: 0 0 0 26%;
+    }
+    /* Dark from the left for the text, plus a short fade at the top where the photo meets the menu */
+    .hero--overlay .media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, var(--field-black) 0%, rgb(18 18 16 / 0) 22%),
+        linear-gradient(90deg, var(--field-black) 0%, rgb(18 18 16 / 0.8) 12%, rgb(0 0 0 / 0.3) 26%, rgb(0 0 0 / 0.1) 45%, rgb(0 0 0 / 0) 70%);
+    }
+    .hero--overlay .panel {
+      align-self: center;
+      padding-top: var(--nav-height);
+    }
+    .hero--overlay .panel-inner {
+      padding-block: var(--space-l);
+    }
+    /* Caption chip low on the right, clear of the robot and above the watermark */
+    .hero--overlay .photo-caption {
+      z-index: 2;
+      left: auto;
+      right: var(--gutter);
+      bottom: var(--space-l);
+      max-width: 17rem;
+      font-size: var(--step--1);
+    }
+    .hero--overlay .subline {
+      max-width: 30ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media :global(.hero-photo) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // One slow pass through the extra photos, then back to the main photo for good.
+  // The small caption swaps with each photo. Skipped for people who prefer reduced motion.
+  const HOLD = 6500;
+  const FADE = 2400; // must match the .slide opacity transition
+
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const pageLoaded = new Promise((r) => (document.readyState === 'complete' ? r(null) : addEventListener('load', r, { once: true })));
+
+  async function run() {
+    const base = document.querySelector<HTMLElement>('.hero-photo');
+    const template = document.querySelector<HTMLTemplateElement>('[data-hero-slides]');
+    const target = document.querySelector<HTMLElement>('[data-hero-slides-target]');
+    const caption = document.querySelector<HTMLElement>('[data-hero-caption]');
+    if (!base || !template || !target || !caption || !template.content.childElementCount) return;
+    const baseCaption = caption.textContent ?? '';
+    const setCaption = async (text: string) => {
+      caption.classList.add('is-changing');
+      await wait(600);
+      caption.textContent = text;
+      caption.classList.remove('is-changing');
+    };
+
+    await Promise.all([pageLoaded, wait(2000)]);
+    base.classList.add('is-settled');
+    target.append(template.content.cloneNode(true));
+    const slides = [...target.querySelectorAll<HTMLElement>('.slide')];
+    const ready = await Promise.all(slides.map((s) => s.querySelector('img')!.decode().then(() => true, () => false)));
+    if (ready.includes(false)) return;
+
+    await wait(HOLD - 2000);
+    for (const [i, slide] of slides.entries()) {
+      slide.classList.add('is-in');
+      setCaption(slide.dataset.caption ?? '');
+      if (i > 0) setTimeout(() => slides[i - 1].classList.remove('is-in'), FADE);
+      await wait(HOLD);
+    }
+    slides.at(-1)!.classList.remove('is-in');
+    setCaption(baseCaption);
+    setTimeout(() => target.replaceChildren(), FADE + 100);
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) run();
+</script>

@@ -1,0 +1,39 @@
+{
+  "name": "Lo-Ellen Robotics",
+  "description": "Lo-Ellen Robotics is the student-run robotics program at Lo-Ellen Park Secondary School in Greater Sudbury, Ontario: Grade 9 EDIT, FIRST Tech Challenge teams and FRC Team 4069.",
+  "nav": [
+    {
+      "label": "FRC 4069",
+      "href": "/frc-4069"
+    },
+    {
+      "label": "FTC",
+      "href": "/ftc"
+    },
+    {
+      "label": "EDIT",
+      "href": "/edit"
+    },
+    {
+      "label": "Our story",
+      "href": "/our-story"
+    }
+  ],
+  "footer": {
+    "school": "Lo-Ellen Park Secondary School",
+    "address": "275 Loach's Road, Greater Sudbury, ON",
+    "instagram": {
+      "handle": "@loellenrobotics",
+      "href": "https://www.instagram.com/loellenrobotics/"
+    },
+    "_contact_help": "Program contact shown in the footer (from images/Contacts.jpg). Leave \"email\" empty to hide it.",
+    "contact": {
+      "name": "Dan Monti",
+      "role": "Lead Mentor",
+      "email": "montid@rainbowschools.ca",
+      "phone": ""
+    },
+    "affiliation": "FRC Team 4069 · FIRST Canada, Ontario District"
+  },
+  "placeholderPages": []
+}

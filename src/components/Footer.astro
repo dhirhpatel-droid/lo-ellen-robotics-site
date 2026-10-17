@@ -1,0 +1,92 @@
+---
+import site from '../data/site.json';
+import Wordmark from './Wordmark.astro';
+const f = site.footer;
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <p class="logo"><Wordmark width={220} /></p>
+      <p class="affiliation">{f.affiliation}</p>
+    </div>
+
+    <address>
+      <p>{f.school}</p>
+      <p>{f.address}</p>
+    </address>
+
+    <ul class="contact">
+      <li>
+        <span class="k">Instagram</span>
+        <a href={f.instagram.href} rel="noopener">{f.instagram.handle}</a>
+      </li>
+      {f.contact.email && (
+        <li>
+          <span class="k">Contact</span>
+          {f.contact.name}{f.contact.role && `, ${f.contact.role}`}<br />
+          <a href={`mailto:${f.contact.email}`}>{f.contact.email}</a>
+          {f.contact.phone && <><br /><a href={`tel:${f.contact.phone.replace(/[^\d+]/g, '')}`}>{f.contact.phone}</a></>}
+        </li>
+      )}
+    </ul>
+
+    <nav class="links" aria-label="Footer">
+      <ul>
+        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-xl) var(--space-l);
+    background: var(--field-black);
+    color: var(--fog);
+    font-size: var(--step--1);
+    line-height: 1.7;
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .logo {
+    margin: 0 0 var(--space-xs);
+  }
+  .logo :global(img) {
+    width: 13.75rem;
+    max-width: 100%;
+    height: auto;
+  }
+  address {
+    font-style: normal;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k {
+    display: block;
+    color: var(--paper);
+    font-weight: 700;
+  }
+  .contact li + li {
+    margin-top: var(--space-xs);
+  }
+  a {
+    color: var(--paper);
+    text-decoration-color: rgb(244 199 11 / 0.6);
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-color: var(--bumper-yellow);
+  }
+  .links a {
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>

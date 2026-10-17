@@ -1,0 +1,225 @@
+---
+import site from '../data/site.json';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  overHero?: boolean;
+}
+const { overHero = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="site-header" data-over-hero={overHero ? '' : undefined} data-solid={overHero ? undefined : ''}>
+  <div class="bar wrap">
+    <a class="logo" href="/">
+      <Wordmark width={150} alt={`${site.name}, home`} />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-toggle-text">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav id="site-menu" class="menu" aria-label="Main">
+      <ul>
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--paper);
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header[data-solid] {
+    background: var(--field-black);
+    border-bottom-color: var(--rule-dark);
+  }
+  /* Over the hero, a soft top shade keeps the links readable on any photo. */
+  .site-header[data-over-hero]:not([data-solid])::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -2rem;
+    z-index: -1;
+    background: linear-gradient(rgb(18 18 16 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    height: var(--nav-height);
+  }
+
+  .logo {
+    display: block;
+    flex: none;
+    padding-block: 0.5rem;
+  }
+  .logo :global(img) {
+    width: clamp(8.5rem, 7.5rem + 1.5vw, 9.5rem);
+    height: auto;
+  }
+
+  .menu ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    position: relative;
+    padding-block: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.975rem;
+    font-weight: 600;
+    font-stretch: 105%;
+    text-decoration: none;
+  }
+  .menu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.15rem;
+    height: 2px;
+    background: var(--bumper-yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-quick) var(--ease-out);
+  }
+  .menu a:hover::after,
+  .menu a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  /* ---- Phone / tablet: full-screen menu ---- */
+  @media (max-width: 52rem) {
+    .menu-toggle {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 2.75rem;
+      padding: 0 0.25rem 0 0.75rem;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: 600 1rem var(--font-display);
+      cursor: pointer;
+    }
+    .menu-icon {
+      display: grid;
+      gap: 6px;
+      width: 22px;
+    }
+    .menu-icon span {
+      height: 2px;
+      background: currentColor;
+      transition: transform var(--dur-quick) ease;
+    }
+    [aria-expanded='true'] .menu-icon span:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    [aria-expanded='true'] .menu-icon span:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      padding: calc(var(--nav-height) + var(--space-l)) var(--gutter) var(--space-l);
+      background: var(--field-black);
+      overflow-y: auto;
+    }
+    .site-header[data-open] .menu {
+      display: block;
+    }
+    .site-header[data-open] .logo {
+      position: relative;
+      z-index: 2;
+    }
+    .menu ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .menu li {
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .menu a {
+      display: block;
+      padding-block: 1rem;
+      font-size: var(--step-3);
+      font-weight: 750;
+      font-stretch: 90%;
+    }
+    .menu a::after {
+      display: none;
+    }
+    .menu a[aria-current='page'] {
+      color: var(--bumper-yellow);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = header.querySelector<HTMLElement>('.menu')!;
+  const outside = () => [document.querySelector('main'), document.querySelector('footer')];
+
+  // Solid background once the page scrolls past the top of the hero.
+  if (header.hasAttribute('data-over-hero')) {
+    const update = () => header.toggleAttribute('data-solid', window.scrollY > 24 || header.hasAttribute('data-open'));
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.menu-toggle-text')!.textContent = open ? 'Close' : 'Menu';
+    header.toggleAttribute('data-open', open);
+    if (header.hasAttribute('data-over-hero')) header.toggleAttribute('data-solid', open || window.scrollY > 24);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    // Keep keyboard focus inside the open menu.
+    outside().forEach((el) => el?.toggleAttribute('inert', open));
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.hasAttribute('data-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 52.01rem)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

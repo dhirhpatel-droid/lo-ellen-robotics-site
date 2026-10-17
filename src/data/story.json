@@ -1,0 +1,340 @@
+{
+  "label": "Our story",
+  "heading": "It started with two students.",
+  "intro": "Lo-Ellen Robotics started in 2012 with two students and one FRC team. Fifteen seasons later, every robot has a name, and six of them have qualified for the FIRST Championship, also called Worlds.",
+  "_sources": "Robot names and event cities: team robot poster (photo 16). Awards, event wins and cancelled 2020 events: The Blue Alliance, thebluealliance.com/team/4069/history (checked Oct 9, 2026). 2021 online season: confirmed by the team. Totals (15 seasons, 48 events, 32 awards): FIRST, as of 2026 (verified list). Worlds: qualified 6 times; attended 2012, 2013, 2014 (St. Louis), 2023 and 2025 (Houston); qualified in 2026 but did not attend (confirmed by the team, Oct 13 2026). 4 FLL teams: sponsorship package p.5. Six FTC teams compete in 2025–26 (the package's 8 includes two teams not running this year): confirmed by the team (Oct 2026). Dean's List students are not named (student names not yet approved). Do not caption photo 31 as the founders.",
+  "stops": [
+    {
+      "year": "2012",
+      "title": "Rookie season",
+      "body": "FRC Team 4069 starts at Lo-Ellen Park Secondary School.",
+      "photo": {
+        "file": "31-history-2012-two-students-hatch.jpg",
+        "alt": "Two students in purple team shirts standing by an open car hatch with a purple rolling toolbox in 2012.",
+        "caption": "Two students with the team's toolbox in 2012, the rookie season."
+      }
+    },
+    {
+      "year": "2012",
+      "title": "First event: Waterloo",
+      "robot": "Titan",
+      "body": "The first robot, Titan, competes in Waterloo in March, then at the Greater Toronto West Regional.",
+      "photo": {
+        "file": "30-history-2012-rookie-robot-waterloo.jpg",
+        "alt": "The 2012 rookie robot, Titan, with its 4069 bumper on the field at the Waterloo event, basketballs loaded on top.",
+        "caption": "Titan on the field in Waterloo, the team's first event."
+      },
+      "awards": [
+        {
+          "name": "Rookie All Star Award",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Coopertition Award",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Highest Rookie Seed",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Participation Award",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Rookie Inspiration Award",
+          "event": "Greater Toronto West Regional"
+        },
+        {
+          "name": "Highest Rookie Seed",
+          "event": "Greater Toronto West Regional"
+        }
+      ]
+    },
+    {
+      "year": "2012",
+      "title": "FIRST Championship",
+      "place": "St. Louis",
+      "champs": true,
+      "robot": "Titan",
+      "body": "In its rookie year, the team reaches the FIRST Championship."
+    },
+    {
+      "year": "2013",
+      "title": "FIRST Championship",
+      "place": "St. Louis",
+      "champs": true,
+      "robot": "Hyperion",
+      "body": "Wins the Waterloo Regional, the team's first event win, and returns to the FIRST Championship.",
+      "awards": [
+        {
+          "name": "Regional Winners",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Gracious Professionalism Award",
+          "event": "Waterloo Regional"
+        },
+        {
+          "name": "Entrepreneurship Award",
+          "event": "Greater Toronto West Regional"
+        }
+      ]
+    },
+    {
+      "year": "2014",
+      "title": "FIRST Championship",
+      "place": "St. Louis",
+      "champs": true,
+      "robot": "Atlas",
+      "body": "Regional finalist in North Bay and a third straight Championship trip, all in the team's first three seasons.",
+      "awards": [
+        {
+          "name": "Regional Finalist",
+          "event": "North Bay Regional"
+        },
+        {
+          "name": "FIRST Dean's List Finalist",
+          "event": "North Bay Regional"
+        }
+      ]
+    },
+    {
+      "year": "2015",
+      "title": "Prometheus",
+      "robot": "Prometheus",
+      "body": "Competes in Toronto and North Bay.",
+      "awards": [
+        {
+          "name": "Gracious Professionalism Award",
+          "event": "North Bay Regional"
+        }
+      ]
+    },
+    {
+      "year": "2016",
+      "title": "Skøll",
+      "robot": "Skøll",
+      "body": "Competes in Toronto and North Bay.",
+      "photo": {
+        "file": "34-history-2016-gym-demo.jpg",
+        "alt": "Students in purple team shirts watching the team's robot, its 4069 bumper lit red, on a gym floor in 2016.",
+        "caption": "Students watch the team's robot in a gym in 2016."
+      },
+      "awards": [
+        {
+          "name": "Excellence in Engineering Award",
+          "event": "Greater Toronto Central Regional"
+        }
+      ]
+    },
+    {
+      "year": "2017",
+      "title": "Polydeuces",
+      "robot": "Polydeuces",
+      "body": "Competes in Oshawa and North Bay.",
+      "awards": [
+        {
+          "name": "Entrepreneurship Award",
+          "event": "Durham College District Event"
+        },
+        {
+          "name": "Entrepreneurship Award",
+          "event": "North Bay District Event"
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "title": "Ontario District Championship",
+      "robot": "Telesto",
+      "body": "Telesto takes the team to the Ontario District Championship in Mississauga."
+    },
+    {
+      "year": "2019",
+      "title": "Ontario District Championship",
+      "robot": "Tethys",
+      "body": "Back at the Ontario District Championship with Tethys.",
+      "awards": [
+        {
+          "name": "Entrepreneurship Award",
+          "event": "University of Waterloo District Event"
+        },
+        {
+          "name": "Autonomous Award",
+          "event": "North Bay District Event"
+        }
+      ]
+    },
+    {
+      "year": "2020",
+      "title": "Thrymyr",
+      "robot": "Thrymyr",
+      "body": "Both of the season's events, in Ottawa and North Bay, were cancelled."
+    },
+    {
+      "year": "2021",
+      "title": "An online season",
+      "body": "Competition moved online, so there were no in-person events. The team took part in the INFINITE RECHARGE At Home Challenge.",
+      "awards": [
+        {
+          "name": "Industrial Design Award",
+          "event": "INFINITE RECHARGE At Home Challenge"
+        }
+      ]
+    },
+    {
+      "year": "2022",
+      "title": "Ontario District Championship",
+      "robot": "Hyrrokkin",
+      "body": "Hyrrokkin wins the North Bay event, the team's second event win, and reaches the Ontario District Championship.",
+      "awards": [
+        {
+          "name": "District Engineering Inspiration Award",
+          "event": "University of Waterloo District Event"
+        },
+        {
+          "name": "District Event Winner",
+          "event": "North Bay District Event"
+        },
+        {
+          "name": "Excellence in Engineering Award",
+          "event": "North Bay District Event"
+        }
+      ]
+    },
+    {
+      "year": "2023",
+      "title": "FIRST Championship",
+      "place": "Houston",
+      "champs": true,
+      "robot": "Albiorix",
+      "body": "Back at the FIRST Championship for the first time since 2014.",
+      "photo": {
+        "file": "35-frc-2023-championship-team-houston.jpg",
+        "alt": "The 2023 Lo-Ellen Robotics team in black team shirts posing together inside the FIRST Championship arena in Houston.",
+        "caption": "The 2023 team at the FIRST Championship in Houston. The game that year was CHARGED UP."
+      },
+      "awards": [
+        {
+          "name": "Quality Award",
+          "event": "Georgian District Event"
+        },
+        {
+          "name": "Autonomous Award",
+          "event": "North Bay District Event"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "title": "Woodie Flowers Finalist Award",
+      "robot": "Epimetheus",
+      "body": "Lead mentor Daniel Monti is named a Woodie Flowers Finalist at the Ontario Provincial Championship.",
+      "photo": {
+        "file": "36-frc-2024-woodie-flowers-finalist.jpg",
+        "alt": "Three people holding up two blue 2024 Woodie Flowers Finalist Award banners, one from FIRST Ontario District and one from the Provincial Championship.",
+        "caption": "The 2024 Woodie Flowers Finalist Award banners."
+      },
+      "awards": [
+        {
+          "name": "Excellence in Engineering Award",
+          "event": "Centennial College District Event"
+        },
+        {
+          "name": "Woodie Flowers Finalist Award",
+          "event": "Ontario Provincial Championship"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "title": "FIRST Championship",
+      "place": "Houston",
+      "champs": true,
+      "robot": "Enceladus",
+      "body": "Wins Engineering Inspiration at the Ontario Provincial Championship and qualifies for the FIRST Championship. Lo-Ellen becomes the first Canadian team from northern Ontario to qualify for both the FRC and FTC world championships in the same year.",
+      "awards": [
+        {
+          "name": "District Engineering Inspiration Award",
+          "event": "Centennial College District Event"
+        },
+        {
+          "name": "Team Sustainability Award",
+          "event": "North Bay District Event"
+        },
+        {
+          "name": "District Championship Dean's List Semi-Finalist (two students)",
+          "event": "North Bay District Event"
+        },
+        {
+          "name": "District Championship Engineering Inspiration Award",
+          "event": "Ontario Provincial Championship"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "title": "Qualified for Worlds",
+      "qualified": true,
+      "place": "Did not attend",
+      "robot": "Tarvos",
+      "body": "Tarvos earns three awards, including Sustainability at the Ontario Provincial Championship, and the team qualifies for the FIRST Championship for the sixth time. The team did not attend.",
+      "awards": [
+        {
+          "name": "District Engineering Inspiration Award",
+          "event": "Humber Polytechnic District Event"
+        },
+        {
+          "name": "Team Sustainability Award",
+          "event": "Georgian College District Event"
+        },
+        {
+          "name": "Team Sustainability Award",
+          "event": "Ontario Provincial Championship"
+        }
+      ],
+      "photo": {
+        "file": "01-frc-2026-robot-scoring-red.jpg",
+        "alt": "Tarvos, team 4069's 2026 robot, on the field during a match, its hopper full of yellow game balls.",
+        "caption": "Tarvos, the 2026 robot, on the field during a match."
+      }
+    },
+    {
+      "year": "Today",
+      "title": "One program",
+      "body": "15 seasons, 48 events and 32 awards for FRC 4069, which has qualified for Worlds 6 times, alongside six FTC teams and four FIRST LEGO League teams."
+    }
+  ],
+  "_readme": "Content for the Our story page (/our-story). Each stop is one milestone on the timeline. Awards are grouped by event automatically.",
+  "stats": [
+    {
+      "value": 15,
+      "label": "seasons of FRC"
+    },
+    {
+      "value": 48,
+      "label": "events"
+    },
+    {
+      "value": 2,
+      "label": "event wins"
+    },
+    {
+      "value": 32,
+      "label": "awards"
+    },
+    {
+      "value": 6,
+      "label": "times qualified for Worlds"
+    }
+  ],
+  "statsHeading": "FRC 4069 by the numbers",
+  "statsNote": "Totals from FIRST, as of 2026. Worlds is the FIRST Championship: the team attended five times and qualified in 2026 but did not go.",
+  "next": {
+    "heading": "Build what comes next.",
+    "line": "Join as a student, sponsor the program, or come back as a mentor.",
+    "cta": "See how to join",
+    "href": "/#join-us"
+  }
+}

@@ -1,0 +1,162 @@
+---
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import { Image } from 'astro:assets';
+import editLogo from '../assets/logos/edit-logo.png';
+import home from '../data/home.json';
+
+const d = home.whatWeDo;
+// The first card in the data file is the large one (FRC 4069).
+const [main, ...rest] = d.cards;
+---
+<section id="what-we-do" class="what" aria-labelledby="what-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="what-title">{d.heading}</h2>
+    </header>
+
+    <ul class="cards">
+      <li class="card card-main" data-reveal>
+        <a href={main.href}>
+          <div class="img">
+            <Photo photo={main.photo} sizes="(min-width: 60rem) 62vw, 100vw" widths={[640, 960, 1280]} />
+          </div>
+          <div class="text">
+            <p class="detail">{main.meta}</p>
+            <h3>{main.title}</h3>
+            <p>{main.line}</p>
+          </div>
+        </a>
+      </li>
+      {rest.map((card, i) => (
+        <li class="card" data-reveal style={`--reveal-delay: ${(i + 1) * 120}ms`}>
+          <a href={card.href}>
+            <div class="img">
+              <Photo photo={card.photo} sizes="(min-width: 60rem) 30vw, 100vw" widths={[480, 720, 960]} />
+            </div>
+            <div class="text">
+              <p class="detail">{card.meta}</p>
+              <div class="title-row">
+                {card.logo === 'edit' && (
+                  <Image src={editLogo} alt="" width={56} densities={[1, 2, 3]} format="webp" class="card-logo" />
+                )}
+                <div>
+                  <h3>{card.title}</h3>
+                  {card.subtitle && <p class="subtitle">{card.subtitle}</p>}
+                </div>
+              </div>
+              <p>{card.line}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .what {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+  }
+  .head {
+    margin-bottom: var(--space-l);
+  }
+  .head h2 {
+    font-size: var(--step-3);
+    font-stretch: 92%;
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-xl) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 60rem) {
+    .cards {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+    }
+    .card-main {
+      grid-row: span 2;
+    }
+  }
+
+  .card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card a:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .img {
+    overflow: hidden;
+  }
+  /* Phones: each photo at its natural shape, nothing cropped. */
+  .img :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-out);
+  }
+  .card a:hover .img :global(img) {
+    transform: scale(1.035);
+  }
+
+  /* Desktop: the FRC photo shows at its own (tall) shape on the left; EDIT and FTC sit
+     stacked on the right in square frames, positioned so heads and robots stay in view. */
+  @media (min-width: 60rem) {
+    .card:not(.card-main) .img :global(img) {
+      aspect-ratio: 1;
+    }
+    .cards {
+      align-items: start;
+    }
+  }
+
+  /* No boxes: photo, then text straight on the page, under a short yellow rule */
+  .text {
+    padding: var(--space-s) 0 0;
+  }
+  .text .detail {
+    display: inline-block;
+    padding-top: var(--space-xs);
+    border-top: 3px solid var(--bumper-yellow);
+    color: var(--text-dark);
+  }
+  h3 {
+    font-size: var(--step-2);
+    font-stretch: 92%;
+  }
+  .card-main h3 {
+    font-size: var(--step-3);
+  }
+  .text p {
+    max-width: 44ch;
+    margin-top: var(--space-2xs);
+    color: var(--fog);
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .card-logo {
+    flex: none;
+    width: 56px;
+    height: auto;
+  }
+  .text .subtitle {
+    margin-top: 0.15rem;
+    color: var(--bumper-yellow);
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+</style>

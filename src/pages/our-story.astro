@@ -1,0 +1,75 @@
+---
+// Our story page: the full timeline with every year's awards, then the program's totals.
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import Stats from '../components/Stats.astro';
+import Chevron from '../components/Chevron.astro';
+import story from '../data/story.json';
+---
+<Base title="Our story" description="Lo-Ellen Robotics from 2012 to today: every FRC 4069 robot, every FIRST Championship trip and every award.">
+  <Timeline />
+
+  <section class="numbers on-paper" aria-labelledby="numbers-title">
+    <div class="wrap grid">
+      <div data-reveal>
+        <h2 id="numbers-title">{story.statsHeading}</h2>
+        <p class="note">{story.statsNote}</p>
+      </div>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <Stats stats={story.stats} />
+      </div>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">{story.next.heading}</h2>
+      <p>{story.next.line}</p>
+      <a class="btn btn-primary" href={story.next.href}>{story.next.cta} <Chevron /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .numbers {
+    padding-block: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+  .numbers h2,
+  .next h2 {
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .note {
+    margin-top: var(--space-s);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+  }
+
+  .next {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .next p {
+    max-width: var(--measure);
+    margin: var(--space-s) 0 var(--space-l);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+  }
+  .next .btn :global(.chevron) {
+    color: inherit;
+  }
+</style>

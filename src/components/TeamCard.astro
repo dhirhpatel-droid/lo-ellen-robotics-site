@@ -1,0 +1,134 @@
+---
+// One FTC team card: square photo (or a team-colour placeholder), a band in the team's
+// colour with the number and name, then the team's mission line. Data: src/data/ftc-teams.json.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+
+interface Props {
+  team: {
+    number: number;
+    name: string;
+    formerly?: string;
+    colour: string;
+    focus: string;
+    photo: { file: string; alt: string; position?: string } | null;
+  };
+}
+const { team } = Astro.props;
+
+// Pick black or white text for the colour band, whichever has more contrast.
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const L = lum(team.colour);
+const onColour = (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? '#121210' : '#ffffff';
+---
+<li class="team" style={`--team: ${team.colour}; --on-team: ${onColour}`}>
+  <div class="photo">
+    {team.photo ? (
+      <Photo photo={team.photo} sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 45vw, 100vw" widths={[400, 640, 960]} />
+    ) : (
+      <div class="placeholder" role="img" aria-label={`Team ${team.number}, ${team.name}. Photo coming soon.`}>
+        <Chevron class="ph-chevron" />
+        <span class="ph-note" aria-hidden="true">Photo coming soon</span>
+        {import.meta.env.DEV && <span class="todo">TODO: team photo</span>}
+      </div>
+    )}
+  </div>
+  <div class="band">
+    <p class="num">{team.number}</p>
+    <h3>{team.name}</h3>
+    {team.formerly && <p class="formerly">Formerly {team.formerly}</p>}
+  </div>
+  <p class="focus">{team.focus}</p>
+</li>
+
+<style>
+  .team {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--rule-light);
+  }
+  .photo {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--team);
+  }
+  .photo :global(picture),
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Placeholder: the team's colour with its number, until a photo is added */
+  .placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--on-team);
+    align-content: center;
+    gap: var(--space-s);
+    /* A darker shade of the team colour, so it reads as separate from the band below */
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, rgb(255 255 255 / 0.05) 22px 44px),
+      linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)),
+      var(--team);
+  }
+  .placeholder :global(.ph-chevron) {
+    font-size: clamp(4rem, 3rem + 4vw, 6rem);
+    color: var(--on-team);
+    opacity: 0.9;
+  }
+  .ph-note {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .todo {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    background: #fff;
+    color: #b00020;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* Colour band: number and name sit right under the photo */
+  .band {
+    padding: var(--space-s) var(--space-m);
+    background: var(--team);
+    color: var(--on-team);
+  }
+  .num {
+    font-family: var(--font-brand);
+    font-size: var(--step-2);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  h3 {
+    margin-top: 0.2rem;
+    font-size: var(--step-1);
+    line-height: 1.15;
+  }
+  .formerly {
+    margin-top: 0.15rem;
+    font-size: var(--step--1);
+    opacity: 0.9;
+  }
+  .focus {
+    flex: 1;
+    padding: var(--space-s) var(--space-m) var(--space-m);
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+</style>

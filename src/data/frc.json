@@ -1,0 +1,99 @@
+{
+  "_readme": "Content for the FRC 4069 page (/frc-4069). The robot list is built automatically from src/data/story.json, so add new robots there.",
+  "_sources": "Team facts and totals: verified list in PHASE-1-PROMPT.md (FIRST, as of 2026). Grade 11/12 roles: confirmed by the team (Oct 2026). 2026 events and awards: robot poster (photo 16) and The Blue Alliance team 4069 history (checked Oct 9, 2026). Event wins: The Blue Alliance (2013 Waterloo Regional, 2022 North Bay District Event). Photo 37: North Bay winner banner = 2022, the team's only North Bay event win (confirmed by the team, Oct 2026).",
+  "intro": {
+    "label": "FRC 4069",
+    "heading": "A full-size competition robot, run by students.",
+    "body": "FRC Team 4069 is Lo-Ellen's FIRST Robotics Competition team. Students in Grades 11 and 12 design, build, code, drive and scout a full-size robot each season, and Grade 12 students lead the team.",
+    "facts": [
+      {
+        "value": "2012",
+        "label": "Rookie year"
+      },
+      {
+        "value": "15",
+        "label": "Seasons"
+      },
+      {
+        "value": "32",
+        "label": "Awards"
+      },
+      {
+        "value": "6",
+        "label": "Times qualified for Worlds"
+      }
+    ],
+    "factsNote": "FIRST Canada, Ontario District. Totals from FIRST, as of 2026.",
+    "photo": {
+      "file": "14-frc-match-humber.jpg",
+      "position": "50% 50%",
+      "alt": "Team 4069's 2026 robot on the field at the Humber event, its blue 4069 bumper beside a pile of yellow game balls.",
+      "caption": "Tarvos on the field at the Humber event, 2026."
+    }
+  },
+  "season": {
+    "label": "The 2026 season",
+    "heading": "Tarvos",
+    "body": "Tarvos is the team's 2026 robot. It competed at three events and came home with three awards.",
+    "events": [
+      {
+        "name": "Humber Polytechnic District Event",
+        "place": "Etobicoke",
+        "awards": [
+          "District Engineering Inspiration Award"
+        ]
+      },
+      {
+        "name": "Georgian College District Event",
+        "place": "Barrie",
+        "awards": [
+          "Team Sustainability Award"
+        ]
+      },
+      {
+        "name": "FIRST Ontario Provincial Championship",
+        "place": "Niagara Falls",
+        "awards": [
+          "Team Sustainability Award"
+        ]
+      }
+    ],
+    "photo": {
+      "file": "01-frc-2026-robot-scoring-red.jpg",
+      "position": "50% 50%",
+      "alt": "Tarvos during a match, yellow game balls in the air above the field.",
+      "caption": "Tarvos during a 2026 match."
+    }
+  },
+  "competition": {
+    "label": "At competition",
+    "heading": "Every match is a team effort.",
+    "body": "At events, the drive team runs the robot from the driver station, while scouts track matches and plan strategy with the drive team.",
+    "wins": "The team has won two events: the Waterloo Regional in 2013 and the North Bay District Event in 2022.",
+    "photos": [
+      {
+        "file": "03-frc-drive-team-driver-station.jpg",
+        "alt": "FRC 4069's drive team at the driver station during a match, with the robot and yellow game balls on the field beyond.",
+        "caption": "The drive team at the controls during a match."
+      },
+      {
+        "file": "37-frc-event-winner-banner-robot.jpg",
+        "alt": "Team 4069's robot, with red 4069 bumpers, beside a blue FIRST Robotics Competition Winner banner from North Bay.",
+        "caption": "The robot beside the North Bay winner banner from 2022, the team's second event win."
+      }
+    ]
+  },
+  "robots": {
+    "label": "Every robot",
+    "heading": "Fourteen robots since 2012.",
+    "body": "Every season starts from scratch with a new game and a new robot. Each one gets a name.",
+    "cta": "Read the full story",
+    "href": "/our-story"
+  },
+  "join": {
+    "heading": "Join FRC 4069.",
+    "body": "Students start in Grade 9 EDIT, compete in FTC, and can join FRC 4069 in Grade 11.",
+    "cta": "See how to join",
+    "href": "/#join-us"
+  }
+}

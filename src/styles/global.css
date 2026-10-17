@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Lo-Ellen Robotics design system
+   Change colours, fonts and spacing here; components only use these tokens.
+   ========================================================================== */
+
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/lexend/index.css';
+
+/* Neuropol: the Lo-Ellen Robotics brand face (Ray Larabie, CC0 public domain).
+   Brand marks only (4069, short display labels). Never for headlines or paragraphs. */
+@font-face {
+  font-family: 'Neuropol';
+  src: url('../fonts/neuropol.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --field-black: #121210; /* hero and FRC areas */
+  --shop-floor: #1c1b18; /* raised panels on dark */
+  --paper: #f2efe6; /* reading sections */
+  --ink: #1a1916; /* text on paper */
+  --graphite: #5f5b52; /* secondary text on paper */
+  --fog: #b9b5aa; /* secondary text on dark */
+  --bumper-yellow: #f4c70b; /* brand yellow, from the official logo file. Accent only: buttons, chevron, small highlights */
+  --rule-dark: rgb(242 239 230 / 0.16);
+  --rule-light: rgb(26 25 22 / 0.16);
+
+  /* Type */
+  --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Lexend Variable', system-ui, sans-serif;
+  --font-brand: 'Neuropol', var(--font-display);
+
+  /* Type scale (fluid, roughly a 1.25 ratio) */
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem);
+  --step-4: clamp(2.4rem, 1.8rem + 2.9vw, 4.4rem);
+
+  /* Space */
+  --space-2xs: 0.375rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --space-2xl: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --max-width: 88rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-quick: 180ms;
+  --dur-reveal: 700ms;
+
+  --nav-height: 4.25rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bumper-yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* On paper, a yellow outline is too faint; use ink with a yellow halo. */
+.on-paper :focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 6px var(--bumper-yellow);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Tab panels (see src/lib/tabs.ts): stacked in one grid cell, crossfading ---- */
+.tabs-ready .tab-panels {
+  display: grid;
+}
+.tabs-ready .tab-panels > [role='tabpanel'] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 450ms;
+}
+.tabs-ready .tab-panels > [role='tabpanel'].is-active {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 450ms ease,
+    visibility 0s;
+}
+
+/* Readable text for sections 4–6: at least 18px on desktop, ~60 characters per line */
+:root {
+  --text-paper: #34322d; /* body text on paper: ~11:1 contrast */
+  --text-dark: #e6e2d8; /* body text on dark: ~13:1 contrast */
+  --step-read: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem); /* 17px phone → 19px desktop */
+  --step-caption: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16px phone → 18px desktop */
+  --measure: 30em; /* ~60–65 characters of Lexend per line (its 'ch' unit runs wide) */
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--bumper-yellow);
+  color: var(--field-black);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: var(--space-xs);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- Section label: "» Who we are" ------------------------------------ */
+.label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.01em;
+}
+.chevron {
+  color: var(--bumper-yellow);
+}
+/* Line the chevron up with the first line of a label, even when the label wraps. */
+.label .chevron {
+  margin-top: 0.3em;
+}
+.on-paper .label .chevron {
+  margin-top: 0.2em;
+}
+/* Yellow on paper fails contrast, so on light sections the chevron sits on a yellow chip. */
+.on-paper .chevron {
+  box-sizing: content-box;
+  padding: 0.22em 0.3em;
+  color: var(--ink);
+  background: var(--bumper-yellow);
+}
+
+/* ---- Buttons ----------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.7rem 1.35rem;
+  border: 2px solid transparent;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 105%;
+  line-height: 1.1;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-quick) ease,
+    color var(--dur-quick) ease,
+    border-color var(--dur-quick) ease;
+}
+.btn-primary {
+  background: var(--bumper-yellow);
+  color: var(--field-black);
+}
+.btn-primary:hover {
+  background: #f8d64a;
+}
+.btn-ghost {
+  border-color: rgb(242 239 230 / 0.55);
+  color: var(--paper);
+}
+.btn-ghost:hover {
+  border-color: var(--paper);
+  background: rgb(242 239 230 / 0.08);
+}
+
+/* ---- Real-detail line (season, game, event) used instead of generic eyebrow labels ---- */
+.detail {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* No scroll-in animations: content is simply there. The hero's focus pull is the one motion moment. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

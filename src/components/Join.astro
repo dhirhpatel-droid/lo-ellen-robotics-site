@@ -1,0 +1,140 @@
+---
+// Section 9: Join us. Team photo beside three ways in, each opening an email to the program contact.
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import home from '../data/home.json';
+
+const j = home.join;
+const mail = (subject: string) => `mailto:${j.contact.email}?subject=${encodeURIComponent(subject)}`;
+---
+<section id="join-us" class="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="join-title">{j.heading}</h2>
+    </header>
+
+    <div class="layout">
+      <figure data-reveal>
+        <Photo photo={j.photo} sizes="(min-width: 60rem) 55vw, 100vw" widths={[640, 960, 1440, 1920]} />
+        <figcaption>{j.photo.caption}</figcaption>
+      </figure>
+
+      <div class="options" data-reveal style="--reveal-delay: 120ms">
+        <ul>
+          {j.options.map((o) => (
+            <li>
+              <h3>{o.title}</h3>
+              <p>{o.line}</p>
+              <a class="option-link" href={mail(o.subject)}>
+                {o.cta} <Chevron />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="contact">
+          Questions go to {j.contact.name}, {j.contact.role}:{' '}
+          <a href={`mailto:${j.contact.email}`}>{j.contact.email}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .join {
+    padding-block: var(--space-2xl);
+    background: var(--field-black);
+    color: var(--paper);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .head {
+    margin-bottom: var(--space-l);
+  }
+  h2 {
+    margin-top: var(--space-s);
+    font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem);
+    font-stretch: 85%;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: var(--space-xs);
+    color: var(--fog);
+    font-size: var(--step-caption);
+  }
+
+  .options ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .options li {
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  h3 {
+    font-size: var(--step-2);
+    font-stretch: 92%;
+  }
+  .options li p {
+    max-width: var(--measure);
+    margin-top: var(--space-2xs);
+    color: var(--text-dark);
+    font-size: var(--step-read);
+    line-height: 1.5;
+  }
+  .option-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-color: var(--bumper-yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .option-link:hover {
+    color: var(--bumper-yellow);
+  }
+  .contact {
+    margin-top: var(--space-m);
+    color: var(--text-dark);
+    font-size: var(--step-caption);
+    line-height: 1.5;
+  }
+  .contact a {
+    color: var(--paper);
+    text-decoration-color: var(--bumper-yellow);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 60rem) {
+    .layout {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+    .options li:first-child {
+      padding-top: 0;
+    }
+    .options ul {
+      border-top: 0;
+    }
+  }
+</style>

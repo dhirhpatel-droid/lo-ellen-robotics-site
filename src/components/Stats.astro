@@ -1,0 +1,62 @@
+---
+// Big verified numbers set like a spec sheet: number left, label right, ruled rows.
+// Numbers count up once when they scroll into view (see src/lib/motion.ts).
+export interface Stat {
+  value: number;
+  countFrom?: number;
+  suffix?: string;
+  label: string;
+}
+interface Props {
+  stats: Stat[];
+}
+const { stats } = Astro.props;
+---
+<dl class="stats">
+  {stats.map((s) => (
+    <div class="stat">
+      <dt>{s.label}</dt>
+      <dd>
+        <span class="visually-hidden">{s.value}{s.suffix}</span>
+        <span aria-hidden="true"><span data-count-to={s.value} data-count-from={s.countFrom ?? 0}>{s.value}</span>{s.suffix}</span>
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+  /* Subgrid keeps every number in one right-aligned column. */
+  .stat {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .stat dt {
+    order: 2;
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.3;
+  }
+  .stat dd {
+    order: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2.2rem + 3vw, 4.75rem);
+    font-weight: 850;
+    font-stretch: 70%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+</style>

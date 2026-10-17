@@ -1,0 +1,30 @@
+---
+// The official Lo-Ellen Robotics » chevron (from images/Lo-Ellen Robotics Logo.png).
+// The logo's shape is used as a mask, so the chevron takes the current text colour.
+// Size it with font-size: it is 0.75em tall by default.
+import mask from '../assets/logos/chevron-mask.png';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<span class:list={['chevron', className]} aria-hidden="true">
+  <span class="chevron-glyph" style={`--chevron-mask: url(${mask.src})`}></span>
+</span>
+
+<style>
+  .chevron {
+    display: inline-block;
+    flex: none;
+    line-height: 0;
+  }
+  .chevron-glyph {
+    display: block;
+    height: 0.75em;
+    aspect-ratio: 515 / 502;
+    background: currentColor;
+    -webkit-mask: var(--chevron-mask) center / contain no-repeat;
+    mask: var(--chevron-mask) center / contain no-repeat;
+  }
+</style>

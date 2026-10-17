@@ -1,0 +1,97 @@
+---
+import Photo from './Photo.astro';
+import Chevron from './Chevron.astro';
+import Stats from './Stats.astro';
+import home from '../data/home.json';
+
+const w = home.whoWeAre;
+---
+<section id="who-we-are" class="who on-paper" aria-labelledby="who-title">
+  <div class="wrap">
+
+    <div class="intro">
+      <div class="text" data-reveal>
+        <h2 id="who-title" class="lead">{w.lead}</h2>
+        <p class="body">{w.body}</p>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 120ms">
+        <Stats stats={w.stats} />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <figure class="photo">
+      <Photo photo={w.photo} sizes="(min-width: 60rem) 66vw, 100vw" widths={[640, 960, 1440, 1920]} />
+      <figcaption>{w.photo.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .who {
+    padding-top: var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-top: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: end;
+    }
+  }
+
+  .lead {
+    max-width: 22ch;
+    font-size: var(--step-3);
+    font-weight: 700;
+    font-stretch: 95%;
+    line-height: 1.08;
+  }
+  .body {
+    max-width: var(--measure);
+    margin-top: var(--space-m);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.5;
+  }
+
+  /* Photo at its own 4:3 shape, set off-centre with the caption beside it (stacked on phones). */
+  .who {
+    padding-bottom: var(--space-2xl);
+  }
+  .photo {
+    display: grid;
+    gap: var(--space-xs) var(--space-m);
+    margin: 0;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    max-width: 24ch;
+    color: var(--text-paper);
+    font-size: var(--step-caption);
+    line-height: 1.45;
+  }
+  @media (min-width: 60rem) {
+    .photo {
+      grid-template-columns: 8fr 3fr;
+      align-items: end;
+    }
+    figcaption {
+      padding-bottom: var(--space-2xs);
+      border-top: 2px solid var(--ink);
+      padding-top: var(--space-xs);
+    }
+  }
+</style>
