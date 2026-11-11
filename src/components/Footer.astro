@@ -1,9 +1,25 @@
 ---
 import site from '../data/site.json';
+import type { ImageMetadata } from 'astro';
 import Wordmark from './Wordmark.astro';
+import LogoTile from './LogoTile.astro';
 const f = site.footer;
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logos/programs/*', { eager: true });
 ---
 <footer class="site-footer">
+  <div class="wrap programs" data-logo-group>
+    {f.logos.map((g) => (
+      <div class="program-group">
+        <p class="k">{g.group}</p>
+        <ul>
+          {g.items.map((l) => {
+            const src = logoFiles[`/src/assets/logos/programs/${l.file}`]?.default;
+            return src && <li><LogoTile src={src} name={l.name} note={g.group} width={176} /></li>;
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
   <div class="wrap grid">
     <div class="brand">
       <p class="logo"><Wordmark width={220} /></p>
@@ -45,6 +61,37 @@ const f = site.footer;
     color: var(--fog);
     font-size: var(--step--1);
     line-height: 1.7;
+  }
+  .programs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-xl);
+    padding-bottom: var(--space-l);
+    margin-bottom: var(--space-l);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .programs ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 9rem));
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+  }
+  .program-group:first-child ul {
+    --n: 2;
+  }
+  .program-group:last-child ul {
+    --n: 3;
+  }
+  /* Logos sit on black already; a thin rule shows where each one's card ends. */
+  .programs :global(.logo-tile-img) {
+    outline-color: var(--rule-dark);
+    outline-offset: 0;
+  }
+  .programs :global(.logo-tile:hover .logo-tile-img) {
+    outline-color: var(--bumper-yellow);
+  }
+  .programs :global(.logo-tile-name) {
+    color: var(--fog);
   }
   .grid {
     display: grid;

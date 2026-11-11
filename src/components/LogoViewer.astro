@@ -1,0 +1,145 @@
+---
+// Full-size logo viewer, shared by every page. Any [data-logo-open] button opens it.
+// Previous / next (buttons or arrow keys) move through the logos in the same [data-logo-group].
+---
+<dialog class="logo-viewer" aria-labelledby="logo-viewer-name">
+  <div class="frame">
+    <img class="big" alt="" />
+    <div class="bar">
+      <div class="text">
+        <p id="logo-viewer-name" class="name"></p>
+        <p class="note"></p>
+      </div>
+      <div class="controls">
+        <button type="button" class="nav-btn" data-step="-1">Previous</button>
+        <button type="button" class="nav-btn" data-step="1">Next</button>
+        <button type="button" class="close" aria-label="Close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.logo-viewer');
+  if (dialog) {
+    const img = dialog.querySelector<HTMLImageElement>('.big')!;
+    const name = dialog.querySelector<HTMLElement>('.name')!;
+    const note = dialog.querySelector<HTMLElement>('.note')!;
+    const navBtns = dialog.querySelectorAll<HTMLButtonElement>('.nav-btn');
+    let list: HTMLButtonElement[] = [];
+    let index = 0;
+    let opener: HTMLButtonElement | null = null;
+
+    const show = (i: number) => {
+      index = (i + list.length) % list.length;
+      const t = list[index];
+      img.src = t.dataset.full ?? '';
+      img.alt = `${t.dataset.name} logo`;
+      name.textContent = t.dataset.name ?? '';
+      const count = list.length > 1 ? `${index + 1} of ${list.length}` : '';
+      note.textContent = [t.dataset.note, count].filter(Boolean).join(', ');
+    };
+
+    document.addEventListener('click', (e) => {
+      const tile = (e.target as Element).closest<HTMLButtonElement>('[data-logo-open]');
+      if (!tile) return;
+      const group = tile.closest('[data-logo-group]') ?? document;
+      list = [...group.querySelectorAll<HTMLButtonElement>('[data-logo-open]')];
+      navBtns.forEach((b) => (b.hidden = list.length < 2));
+      show(list.indexOf(tile));
+      opener = tile;
+      dialog.showModal();
+    });
+
+    navBtns.forEach((b) => b.addEventListener('click', () => show(index + Number(b.dataset.step))));
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    // Clicking the dark area around the logo closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (list.length < 2) return;
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+  }
+</script>
+
+<style>
+  .logo-viewer {
+    width: min(64rem, 100vw - 2 * var(--gutter));
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--gutter));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: #000;
+    color: var(--paper);
+  }
+  .logo-viewer[open] {
+    animation: viewer-in 220ms var(--ease-out);
+  }
+  .logo-viewer::backdrop {
+    background: rgb(18 18 16 / 0.86);
+  }
+  @keyframes viewer-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+  }
+  .big {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 2 * var(--gutter) - 6rem);
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    padding: var(--space-s) var(--space-m) var(--space-m);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .note {
+    color: var(--fog);
+    font-size: var(--step--1);
+  }
+  .controls {
+    display: flex;
+    gap: var(--space-2xs);
+  }
+  .controls button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid rgb(242 239 230 / 0.4);
+    background: none;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .controls button:hover {
+    border-color: var(--paper);
+  }
+  .controls .close {
+    border-color: var(--bumper-yellow);
+    background: var(--bumper-yellow);
+    color: var(--field-black);
+  }
+</style>

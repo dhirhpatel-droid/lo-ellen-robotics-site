@@ -364,8 +364,200 @@
     "line": "Professional time and insight, so students learn from people in the field."
    }
   ],
-  "_logos_todo": "TODO: sponsor logos. The 2026 sponsorship package has no sponsor logo files. Add each as { \"name\": \"Sponsor\", \"file\": \"logo.svg\", \"href\": \"https://...\" } with the file in src/assets/logos/sponsors/. The logo row stays hidden while this list is empty.",
-  "logos": []
+  "sponsors": {
+   "_help": "Sponsor logos, grouped by tier. Files live in src/assets/logos/sponsors/. Names are as written on each logo; tiers come from the file names the team sent (Nov 2026). To add one: copy the logo file into that folder and add { \"name\": ..., \"file\": ... } to the right tier. Clicking a logo opens it full size.",
+   "heading": "Our sponsors",
+   "hint": "Select a logo to see it full size.",
+   "tiers": [
+    {
+     "name": "Title",
+     "logos": [
+      {
+       "name": "IONIC Mechatronics",
+       "file": "ionic-mechatronics.png"
+      },
+      {
+       "name": "Gene Haas Foundation",
+       "file": "gene-haas-foundation.png"
+      },
+      {
+       "name": "Specialist High Skills Major (SHSM)",
+       "file": "shsm.png"
+      },
+      {
+       "name": "Agnico Eagle",
+       "file": "agnico-eagle.png"
+      },
+      {
+       "name": "Canadian Tooling & Machining Association (CTMA)",
+       "file": "ctma.png"
+      }
+     ]
+    },
+    {
+     "name": "Platinum",
+     "logos": [
+      {
+       "name": "Côté Gold",
+       "file": "cote-gold.png"
+      },
+      {
+       "name": "Equipment North",
+       "file": "equipment-north.png"
+      },
+      {
+       "name": "Manitoulin Transport",
+       "file": "manitoulin-transport.png"
+      },
+      {
+       "name": "Hexagon",
+       "file": "hexagon.png"
+      },
+      {
+       "name": "EM",
+       "file": "em.png"
+      },
+      {
+       "name": "Hercules Stone Ltd.",
+       "file": "hercules-stone.png"
+      }
+     ]
+    },
+    {
+     "name": "Gold",
+     "logos": [
+      {
+       "name": "Hatch",
+       "file": "hatch.png"
+      },
+      {
+       "name": "KRT",
+       "file": "krt.png"
+      },
+      {
+       "name": "GM",
+       "file": "gm.png"
+      },
+      {
+       "name": "Duplicators",
+       "file": "duplicators.png"
+      }
+     ]
+    },
+    {
+     "name": "Silver",
+     "logos": [
+      {
+       "name": "RBC",
+       "file": "rbc.png"
+      },
+      {
+       "name": "Lakeside",
+       "file": "lakeside.png"
+      },
+      {
+       "name": "Fortier Law Firm",
+       "file": "fortier-law-firm.png"
+      },
+      {
+       "name": "3rd Line Studio",
+       "file": "3rd-line-studio.png"
+      },
+      {
+       "name": "J.L. Richards",
+       "file": "jl-richards.png"
+      },
+      {
+       "name": "SRK",
+       "file": "srk.png"
+      },
+      {
+       "name": "Lopes",
+       "file": "lopes.png"
+      },
+      {
+       "name": "Interpaving Limited",
+       "file": "interpaving.png"
+      },
+      {
+       "name": "Tron Industries Inc.",
+       "file": "tron-industries.png"
+      },
+      {
+       "name": "Hite Services Ltd.",
+       "file": "hite-services.png"
+      },
+      {
+       "name": "Computrek",
+       "file": "computrek.png"
+      },
+      {
+       "name": "Laurentian University",
+       "file": "laurentian-university.png"
+      }
+     ]
+    },
+    {
+     "name": "Bronze",
+     "logos": [
+      {
+       "name": "Team Elite, RE/MAX Crown Realty",
+       "file": "team-elite-remax.png"
+      },
+      {
+       "name": "Minax",
+       "file": "minax.png"
+      },
+      {
+       "name": "Sudbury Credit Union",
+       "file": "sudbury-credit-union.png"
+      },
+      {
+       "name": "Agilis Networks",
+       "file": "agilis-networks.png"
+      },
+      {
+       "name": "Testmark Laboratories",
+       "file": "testmark-laboratories.png"
+      },
+      {
+       "name": "Shield",
+       "file": "shield.png"
+      },
+      {
+       "name": "SNOLAB",
+       "file": "snolab.png"
+      },
+      {
+       "name": "North Engineering",
+       "file": "north-engineering.png"
+      },
+      {
+       "name": "ASA Alloys",
+       "file": "asa-alloys.png"
+      },
+      {
+       "name": "WSP",
+       "file": "wsp.png"
+      },
+      {
+       "name": "C & A Steel",
+       "file": "c-and-a-steel.png"
+      }
+     ]
+    },
+    {
+     "_todo": "TODO: KeyShot's file was named 33.png, so its tier is unknown. Move it into the right tier above once confirmed.",
+     "name": "Supporters",
+     "logos": [
+      {
+       "name": "KeyShot",
+       "file": "keyshot.png"
+      }
+     ]
+    }
+   ]
+  }
  },
  "join": {
   "label": "Join us",

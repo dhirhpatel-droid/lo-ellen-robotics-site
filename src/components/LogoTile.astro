@@ -1,0 +1,63 @@
+---
+// One logo with its name underneath. The whole tile is a button that opens the logo full size
+// (see LogoViewer.astro). Logo files are white artwork on a black 3:2 card, shown whole, never cropped.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  name: string;
+  /** Extra line shown in the full-size view, e.g. "Title sponsor" */
+  note?: string;
+  /** Display width in CSS pixels at its largest */
+  width: number;
+}
+
+const { src, name, note = '', width } = Astro.props;
+const full = await getImage({ src, width: Math.min(1600, src.width), format: 'webp' });
+---
+<button
+  type="button"
+  class="logo-tile"
+  data-logo-open
+  data-full={full.src}
+  data-name={name}
+  data-note={note}
+  aria-haspopup="dialog"
+>
+  <Image src={src} alt="" width={width} densities={[1, 2]} format="webp" class="logo-tile-img" />
+  <span class="logo-tile-name">{name}</span>
+</button>
+
+<style>
+  .logo-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: zoom-in;
+  }
+  .logo-tile-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    background: #000;
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color var(--dur-quick) ease;
+  }
+  .logo-tile:hover .logo-tile-img {
+    outline-color: var(--bumper-yellow);
+  }
+  .logo-tile-name {
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+</style>

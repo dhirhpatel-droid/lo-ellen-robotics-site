@@ -1,15 +1,18 @@
 ---
 // Section 8: Partners. One featured partner story, then how partners help.
-// A quiet sponsor logo row appears only once logos are added in home.json (partners.logos).
-import { Image } from 'astro:assets';
+// Then the sponsor wall: every sponsor's logo by tier, labelled; each opens full size (LogoViewer.astro).
 import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
-import Chevron from './Chevron.astro';
+import LogoTile from './LogoTile.astro';
 import home from '../data/home.json';
 
 const p = home.partners;
-const logos = p.logos as { name: string; file: string; href?: string }[];
+const s = p.sponsors;
 const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logos/sponsors/*', { eager: true });
+// Title sponsors get the biggest logos, then each tier steps down.
+const tileWidth: Record<string, number> = { Title: 320, Platinum: 240, Gold: 240 };
+const tierClass = (name: string) => (name === 'Title' ? 'tier-title' : tileWidth[name] ? 'tier-mid' : 'tier-small');
+const noteFor = (tier: string) => (tier === 'Supporters' ? 'Supporter' : `${tier} sponsor`);
 ---
 <section id="partners" class="partners on-paper" aria-labelledby="partners-title">
   <div class="wrap">
@@ -41,16 +44,30 @@ const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logo
       </ul>
     </div>
 
-    {logos.length > 0 && (
-      <ul class="logos" aria-label="Sponsors">
-        {logos.map((l) => {
-          const src = logoFiles[`/src/assets/logos/sponsors/${l.file}`]?.default;
-          if (!src) return null;
-          const img = <Image src={src} alt={l.name} height={48} densities={[1, 2]} />;
-          return <li>{l.href ? <a href={l.href} rel="noopener">{img}</a> : img}</li>;
-        })}
-      </ul>
-    )}
+    <div class="sponsors" data-logo-group>
+      <div class="sponsors-head">
+        <h3 id="sponsors-title">{s.heading}</h3>
+        <p class="hint">{s.hint}</p>
+      </div>
+      {s.tiers.map((t) => (
+        <section class={`tier ${tierClass(t.name)}`} aria-label={`${t.name} sponsors`}>
+          <h4 class="tier-name">
+            {t.name}
+            <span class="tier-count">{t.logos.length}</span>
+          </h4>
+          <ul>
+            {t.logos.map((l) => {
+              const src = logoFiles[`/src/assets/logos/sponsors/${l.file}`]?.default;
+              return src && (
+                <li>
+                  <LogoTile src={src} name={l.name} note={noteFor(t.name)} width={tileWidth[t.name] ?? 180} />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -158,20 +175,88 @@ const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logo
     }
   }
 
-  .logos {
+  /* Sponsor wall: tier name in a narrow left column, logos to the right, shrinking tier by tier */
+  .sponsors {
+    margin-top: var(--space-2xl);
+  }
+  .sponsors-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-m) var(--space-xl);
-    margin: var(--space-xl) 0 0;
-    padding: var(--space-m) 0 0;
-    border-top: 1px solid var(--rule-light);
-    list-style: none;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-m);
+    padding-bottom: var(--space-s);
+    border-bottom: 2px solid var(--ink);
   }
-  .logos :global(img) {
-    width: auto;
-    height: 48px;
-    filter: grayscale(1);
-    opacity: 0.8;
+  .sponsors-head h3 {
+    margin: 0;
+  }
+  .hint {
+    color: var(--text-paper);
+    font-size: var(--step--1);
+  }
+  .tier {
+    display: grid;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .tier:last-child {
+    border-bottom: 0;
+  }
+  .tier-name {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 750;
+    line-height: 1.1;
+  }
+  .tier-count {
+    color: var(--graphite);
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier ul {
+    display: grid;
+    gap: var(--space-m) var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(var(--cols-phone), minmax(0, 1fr));
+  }
+  .tier-title ul {
+    --cols-phone: 2;
+    --tile-min: 13rem;
+  }
+  .tier-mid ul {
+    --cols-phone: 2;
+    --tile-min: 9.5rem;
+  }
+  .tier-small ul {
+    --cols-phone: 3;
+    --tile-min: 7rem;
+  }
+  .tier-title .tier-name {
+    font-size: var(--step-2);
+  }
+  @media (min-width: 48rem) {
+    .tier ul {
+      grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .tier {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .tier-name {
+      flex-direction: column;
+      gap: var(--space-2xs);
+      padding-top: var(--space-2xs);
+    }
   }
 </style>

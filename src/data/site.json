@@ -33,7 +33,40 @@
       "email": "montid@rainbowschools.ca",
       "phone": ""
     },
-    "affiliation": "FRC Team 4069 · FIRST Canada, Ontario District"
+    "affiliation": "FRC Team 4069 · FIRST Canada, Ontario District",
+    "_logos_help": "Program logos in the footer (src/assets/logos/programs/). Clicking one opens it full size.",
+    "logos": [
+      {
+        "group": "Our programs",
+        "items": [
+          {
+            "name": "FRC Team 4069",
+            "file": "frc-4069.png"
+          },
+          {
+            "name": "EDIT (Grade 9)",
+            "file": "edit.png"
+          }
+        ]
+      },
+      {
+        "group": "Part of FIRST",
+        "items": [
+          {
+            "name": "FIRST Canada",
+            "file": "first-canada.png"
+          },
+          {
+            "name": "FIRST Robotics Competition",
+            "file": "first-robotics-competition.png"
+          },
+          {
+            "name": "FIRST Tech Challenge",
+            "file": "first-tech-challenge.png"
+          }
+        ]
+      }
+    ]
   },
   "placeholderPages": []
 }
