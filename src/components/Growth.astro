@@ -180,12 +180,12 @@ const g = home.growth;
     font-size: var(--step-caption);
     line-height: 1.45;
   }
-  /* Text runs the full height of the photo unit: stage text at the top, "Next" at the bottom. */
+  /* Stage text at the top, with "Next" right under it. */
   .panel-text {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-l);
+    justify-content: flex-start;
+    gap: var(--space-m);
     height: 100%;
     padding-top: var(--space-s);
     border-top: 2px solid var(--ink);
@@ -246,17 +246,23 @@ const g = home.growth;
       grid-template-columns: auto minmax(0, 1fr);
       align-items: stretch;
     }
+    /* The caption stays right under its photo, even when another stage's photo is taller. */
+    .panel-photo {
+      align-self: start;
+    }
+    /* Capped by height (and by width on narrower screens), always at the photo's own shape,
+       so there is never blank space around it. */
     .panel-photo :global(img) {
       width: auto;
-      height: min(34rem, 62vh);
+      height: auto;
+      max-height: min(34rem, 62vh);
       max-width: 50vw;
-      object-fit: contain;
     }
   }
 
   /* ---- Closing line ---- */
-  /* Photo on the left at a wide 5:4 frame (the ceiling is trimmed; everyone in the group stays in),
-     text on the right starting level with the top of the photo. */
+  /* Photo on the left at its own tall shape (nothing cropped), text on the right
+     lined up with the bottom of the photo. */
   .closing {
     display: grid;
     gap: var(--space-l) var(--space-xl);
@@ -264,10 +270,6 @@ const g = home.growth;
     margin-top: var(--space-2xl);
     padding-top: var(--space-xl);
     border-top: 2px solid var(--ink);
-  }
-  .closing-photo :global(img) {
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
   }
   .closing-line {
     font-family: var(--font-display);
@@ -290,7 +292,8 @@ const g = home.growth;
   }
   @media (min-width: 60rem) {
     .closing {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 5fr 7fr;
+      align-items: end;
     }
     .closing-photo {
       display: block;

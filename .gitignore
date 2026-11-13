@@ -9,3 +9,7 @@ images/
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Snapshot of the old loellenrobotics.ca site (backup, never commit)
+old-site-backup/
+old-site-backup-*.zip

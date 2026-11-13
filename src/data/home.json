@@ -156,7 +156,7 @@
     "tab": "Alumni",
     "tabLabel": "After",
     "name": "Alumni mentors",
-    "body": "Some graduates come back as mentors, so what they learned stays with the program. Older students teaching younger ones is how the program keeps what it learns.",
+    "body": "Some graduates come back as mentors. They teach the students coming up behind them, the same way they were taught.",
     "photo": {
      "file": "58-alumni-graduates.jpg",
      "position": "50% 35%",
@@ -166,14 +166,13 @@
    }
   ],
   "closing": {
-   "line": "Knowledge shouldn't graduate.",
+   "line": "We learn it, then we teach it.",
    "sub": [
-    "In the shop, senior students teach the younger ones: how to use the tools and machines, how a part gets made, and why the robot is designed the way it is.",
-    "Each year the students who learned it pass it on to the next group, so the team's skills stay with the program after the seniors graduate. Some graduates come back as mentors and keep teaching."
+    "In the shop, senior students show the younger ones how to use the tools and machines, how a part gets made, and why the robot is built the way it is.",
+    "Those younger students become the seniors who teach the next group. When a class graduates, what they knew stays in the shop, and some graduates come back as mentors to keep teaching."
    ],
    "photo": {
     "file": "89-succession-student-teaching-group-shop.jpg",
-    "position": "50% 70%",
     "alt": "A student in the shop holding up a machined part and explaining it to a group of students gathered around a workbench.",
     "caption": "A senior walks younger students through a part machined for the robot."
    }

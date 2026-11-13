@@ -76,9 +76,12 @@ const [main, ...rest] = d.cards;
     list-style: none;
   }
   @media (min-width: 60rem) {
+    /* 7:3 makes the FRC photo (at its own shape) about as tall as the two square photos
+       stacked beside it, so the bottoms line up without cropping anything. */
     .cards {
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 7fr 3fr;
       grid-template-rows: auto auto;
+      row-gap: var(--space-l);
     }
     .card-main {
       grid-row: span 2;
@@ -116,8 +119,12 @@ const [main, ...rest] = d.cards;
     .card:not(.card-main) .img :global(img) {
       aspect-ratio: 1;
     }
-    .cards {
-      align-items: start;
+  }
+  /* On wide screens the FRC text sits on the same bottom line as the FTC text. (Narrower,
+     the right-hand text wraps onto more lines, so each text simply follows its photo.) */
+  @media (min-width: 84rem) {
+    .card-main .text {
+      margin-top: auto;
     }
   }
 

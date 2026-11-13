@@ -44,7 +44,7 @@ const w = home.whoWeAre;
   }
   @media (min-width: 60rem) {
     .intro {
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 2fr 1fr;
       align-items: end;
     }
   }
@@ -64,7 +64,7 @@ const w = home.whoWeAre;
     line-height: 1.5;
   }
 
-  /* Photo at its own 4:3 shape, set off-centre with the caption beside it (stacked on phones). */
+  /* Photo at its own 4:3 shape under the heading; the caption sits in the stats column (stacked on phones). */
   .who {
     padding-bottom: var(--space-2xl);
   }
@@ -84,8 +84,10 @@ const w = home.whoWeAre;
     line-height: 1.45;
   }
   @media (min-width: 60rem) {
+    /* Same columns as the intro above, so the caption lines up under the stats. */
     .photo {
-      grid-template-columns: 8fr 3fr;
+      grid-template-columns: 2fr 1fr;
+      column-gap: var(--space-xl);
       align-items: end;
     }
     figcaption {
