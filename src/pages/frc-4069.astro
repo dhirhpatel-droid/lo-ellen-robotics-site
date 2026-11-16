@@ -6,9 +6,15 @@ import Chevron from '../components/Chevron.astro';
 import Build from '../components/Build.astro';
 import frc from '../data/frc.json';
 import story from '../data/story.json';
+import { getPhoto } from '../lib/photos';
 
 const { intro, season, competition, robots, join } = frc;
 // One entry per robot, in order, marking the seasons that reached the FIRST Championship.
+// Width ÷ height of a photo. Used as a flex value so photos in one row share a height, uncropped.
+const ratio = (file: string) => {
+  const img = getPhoto(file);
+  return +(img.width / img.height).toFixed(3);
+};
 const robotList: { year: string; name: string; champs: boolean; qualified: boolean }[] = [];
 for (const s of story.stops) {
   if (!s.robot) continue;
@@ -22,7 +28,7 @@ for (const s of story.stops) {
 <Base title="FRC 4069" description={intro.body}>
   <!-- Intro -->
   <section class="intro" aria-labelledby="frc-title">
-    <div class="wrap two-col">
+    <div class="wrap two-col top">
       <div>
         <p class="lockup" aria-hidden="true"><Chevron /><span>4069</span></p>
         <h1 id="frc-title">{intro.heading}</h1>
@@ -70,7 +76,7 @@ for (const s of story.stops) {
 
   <!-- At competition -->
   <section class="competition" aria-labelledby="comp-title">
-    <div class="wrap">
+    <div class="wrap comp-layout">
       <header data-reveal>
         <h2 id="comp-title">{competition.heading}</h2>
         <p class="lead">{competition.body}</p>
@@ -78,8 +84,8 @@ for (const s of story.stops) {
       </header>
       <div class="pair">
         {competition.photos.map((ph, i) => (
-          <figure data-reveal style={`--reveal-delay: ${i * 120}ms`}>
-            <Photo photo={ph} sizes="(min-width: 48rem) 45vw, 100vw" widths={[480, 800, 1200]} />
+          <figure data-reveal style={`--reveal-delay: ${i * 120}ms; --r: ${ratio(ph.file)}`}>
+            <Photo photo={ph} sizes="(min-width: 60rem) 32vw, (min-width: 48rem) 48vw, 100vw" widths={[480, 800, 1200]} />
             <figcaption>{ph.caption}</figcaption>
           </figure>
         ))}
@@ -189,6 +195,10 @@ for (const s of story.stops) {
     }
     .two-col.reverse {
       grid-template-columns: auto minmax(0, 1fr);
+    }
+    /* Intro: the photo's top edge sits level with the top of the text. */
+    .two-col.top {
+      align-items: start;
     }
     .natural {
       display: table;
@@ -323,25 +333,32 @@ for (const s of story.stops) {
     margin-top: var(--space-xl);
     align-items: start;
   }
-  /* Desktop: both photos at the same height, each at its natural width (nothing cropped). */
+  /* Side by side: each photo's width follows its shape (--r = width ÷ height), so both come
+     out the same height, nothing is cropped, and together they fill the row. */
   @media (min-width: 48rem) {
     .pair {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-l);
+      gap: var(--space-m);
     }
     .pair figure {
-      display: table;
+      flex: var(--r) 1 0;
+      min-width: 0;
     }
-    .pair figcaption {
-      display: table-caption;
-      caption-side: bottom;
+  }
+  /* Wide screens: text in a left column, the two photos beside it, tops level.
+     (Narrower than this the text column gets cramped, so the photos sit under the text.) */
+  @media (min-width: 72rem) {
+    .comp-layout {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: var(--space-xl);
+      align-items: start;
     }
-    .pair :global(img) {
-      width: auto;
-      max-width: 44vw;
-      height: min(32rem, 62vh);
-      object-fit: contain;
+    .comp-layout h2 {
+      margin-top: 0;
+    }
+    .pair {
+      margin-top: 0;
     }
   }
 

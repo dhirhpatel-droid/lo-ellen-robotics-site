@@ -12,7 +12,7 @@ const { hero, about, join } = edit;
 const mailto = `mailto:${join.contact.email}?subject=${encodeURIComponent(join.contact.subject)}`;
 ---
 <Base title="EDIT" description={hero.body}>
-  <!-- Hero: title and intro side by side, then the EDIT Lab photo at its own shape, caption beside it -->
+  <!-- Hero: title, then the EDIT Lab photo at its own shape with the intro and caption in one column beside it -->
   <section class="hero" aria-labelledby="edit-title">
     <div class="wrap">
       <div class="hero-top">
@@ -23,12 +23,14 @@ const mailto = `mailto:${join.contact.email}?subject=${encodeURIComponent(join.c
           </div>
           <h1 id="edit-title">{hero.heading}</h1>
         </div>
-        <p class="lead">{hero.body}</p>
       </div>
-      <figure class="hero-photo">
-        <Photo photo={hero.photo} sizes="(min-width: 60rem) 64vw, 100vw" widths={[640, 960, 1280, 1600, 2000]} priority />
-        <figcaption>{hero.photo.caption}</figcaption>
-      </figure>
+      <div class="hero-main">
+        <p class="lead">{hero.body}</p>
+        <figure class="hero-photo">
+          <Photo photo={hero.photo} sizes="(min-width: 60rem) 64vw, 100vw" widths={[640, 960, 1280, 1600, 2000]} priority />
+          <figcaption>{hero.photo.caption}</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -123,10 +125,15 @@ const mailto = `mailto:${join.contact.email}?subject=${encodeURIComponent(join.c
     font-size: var(--step-read);
     line-height: 1.6;
   }
+  .hero-main {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
   .hero-photo {
     display: grid;
     gap: var(--space-xs);
-    margin-top: var(--space-l);
+    margin: 0;
   }
   .hero-photo :global(img) {
     display: block;
@@ -140,23 +147,33 @@ const mailto = `mailto:${join.contact.email}?subject=${encodeURIComponent(join.c
     line-height: 1.45;
   }
   @media (min-width: 60rem) {
-    .hero-top {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-      gap: var(--space-xl);
-      align-items: end;
-    }
-    /* Photo at its own 4:3 shape, scaled to fit the screen; the caption sits beside it at the bottom */
-    .hero-photo {
+    /* Photo at its own 4:3 shape, scaled to fit the screen. The intro (top) and the caption
+       (bottom) share one column beside it, so their left edges line up. */
+    .hero-main {
       grid-template-columns: auto minmax(12rem, 1fr);
-      gap: var(--space-m);
-      align-items: end;
+      grid-template-rows: auto 1fr;
+      gap: var(--space-m) var(--space-l);
+    }
+    .hero-photo {
+      display: contents;
+    }
+    .hero-photo :global(picture) {
+      grid-column: 1;
+      grid-row: 1 / 3;
     }
     .hero-photo :global(img) {
       width: auto;
-      max-width: 70vw;
+      max-width: 66vw;
       max-height: min(46rem, 76vh);
     }
+    .lead {
+      grid-column: 2;
+      grid-row: 1;
+    }
     .hero-photo figcaption {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
       padding-top: var(--space-xs);
       border-top: 1px solid var(--rule-dark);
     }

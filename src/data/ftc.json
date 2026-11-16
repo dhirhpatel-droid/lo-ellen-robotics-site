@@ -3,8 +3,8 @@
   "_sources": "Six FTC teams in 2025–26 (confirmed by the team); team names and focus lines: 2026 sponsorship package p.5 and p.8. Team results: FIRST Tech Challenge events site (ftc-events.firstinspires.org, team pages, checked Oct 9, 2026). 2025 FRC + FTC world championships: CBC News (verified list). 16413 competed 2019–20 to 2024–25: confirmed by the team and FIRST. Photo 84: 2025–26 DECODE match with 16415 and 20105 (confirmed by the team). Photo 53: INTO THE DEEP (2024–25) Ontario Provincial Championship signage visible; team not identified on the photo. 2025–26 results for 20105 (Connect Award 2nd place, FIRST Leadership Award finalist at the Ontario Provincial Championship): ftc-events and confirmed by the team (Oct 13 2026). History photos 70, 71, 73: team numbers not visible, so teams are not named.",
   "hero": {
     "label": "FTC",
-    "heading": "Where students learn to compete.",
-    "body": "FIRST Tech Challenge is where Lo-Ellen students learn to compete, specialize and take ownership before FRC. On one of our six FTC teams, a small group designs, builds, codes and drives its own robot through a full season.",
+    "heading": "FIRST Tech Challenge at Lo-Ellen.",
+    "body": "FIRST Tech Challenge (FTC) comes before FRC. On one of our six FTC teams, a small group designs, builds, codes and drives its own robot through a full season.",
     "photo": {
       "file": "42-ftc-all-teams-group.jpg",
       "alt": "Students from all of Lo-Ellen's FTC teams posing together in their team colours of blue, maroon, orange, yellow and grey, some wearing medals.",
@@ -13,8 +13,8 @@
   },
   "teams": {
     "label": "Our teams",
-    "heading": "Six teams, each with its own robot and its own cause.",
-    "body": "Every team picks a focus beyond the robot. Here is what each one works toward."
+    "heading": "The six teams",
+    "body": "Each team also picks a cause to work on."
   },
   "highlight": {
     "label": "This season",
@@ -60,7 +60,7 @@
   },
   "experience": {
     "label": "What FTC is like",
-    "heading": "Build it, break it, fix it, drive it.",
+    "heading": "What a season looks like.",
     "photos": [
       {
         "file": "62-ftc-students-working-in-pit.jpg",
@@ -86,8 +86,8 @@
   },
   "history": {
     "label": "Teams change, the program continues",
-    "heading": "Teams change. Students graduate. The program survives.",
-    "body": "Lo-Ellen's FTC program has always been bigger than any one team. Team 16413 competed for six seasons, from 2019–20 to 2024–25, and retired when its students graduated. The other teams carried on, and in 2025–26 team 20105 reached the Ontario Provincial Championship.",
+    "heading": "FTC at Lo-Ellen since 2019.",
+    "body": "Team 16413 competed for six seasons, from 2019–20 to 2024–25, and retired when its students graduated. The other teams carried on, and in 2025–26 team 20105 reached the Ontario Provincial Championship.",
     "milestones": [
       {
         "season": "2020–21",

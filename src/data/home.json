@@ -88,7 +88,7 @@
    },
    {
     "title": "FTC",
-    "line": "Compete on one of our six FTC teams and learn to own a robot from design to drive.",
+    "line": "Compete on one of our six FTC teams and where a small group designs, builds and drives its own robot.",
     "href": "/ftc",
     "photo": {
      "file": "61-ftc-students-working-on-22309.jpg",
@@ -180,15 +180,15 @@
  },
  "buildTeaser": {
   "label": "How we build",
-  "heading": "There isn't one way to build a robot.",
-  "body": "Every student finds a role. Some design, some code, some machine parts, some tell the team's story, and some call the strategy.",
+  "heading": "Every student has a job on the team.",
+  "body": "Students work in one of five groups: Design, Automation, Reach, Trades, and Systems & Strategy.",
   "cta": "Explore the roles",
   "href": "/frc-4069#how-we-build",
   "_note": "Role names and 'You'll like this if…' lines come from build.roles below (also used on the FRC 4069 page)."
  },
  "build": {
   "label": "How we build",
-  "heading": "There isn't one way to build a robot.",
+  "heading": "Every student has a job on the team.",
   "_sources": "Role details, tags and \"You'll like this if\" lines: provided by the team (Oct 2026). EDIT Lab equipment, \"Fail Faster\", social media and skilled-trades focus: 2026 sponsorship package, pages 2, 4 and 9.",
   "roles": [
    {
@@ -280,7 +280,7 @@
  },
  "beyond": {
   "label": "Beyond the shop",
-  "heading": "Robotics shouldn't depend on where a student lives.",
+  "heading": "We take robotics to other schools.",
   "body": "Through the Think Trades Trailer, we bring hands-on STEM to schools across Northern Ontario's largest school board. Our Grade 7/8 FIRST curriculum helps younger students build and program robots before they ever reach high school.",
   "_sources": "Think Trades Trailer (41 schools) and Grade 7/8 FIRST curriculum (100+ students each year): 2026 sponsorship package, page 5. Sudbury FTC qualifiers hosted for five years, starting with a remote event in 2021: confirmed by the team (Oct 2026).",
   "stats": [
@@ -336,7 +336,7 @@
  },
  "partners": {
   "label": "Partners",
-  "heading": "These partnerships make the program possible.",
+  "heading": "Who supports the program",
   "_sources": "Scholarship: cheque in photo 88 (Lo-Ellen Park S.S., $30,000 USD, June 12, 2025, memo 'CNC Scholarship', Gene Haas) and the foundation's sign in the same photo ('Scholarships for CNC technology'). Ways to help: 2026 sponsorship package p.11. The package has no wording about this scholarship and no sponsor logo files.",
   "feature": {
    "kicker": "Gene Haas Foundation",
@@ -560,7 +560,7 @@
  },
  "join": {
   "label": "Join us",
-  "heading": "Build what comes next.",
+  "heading": "Three ways to get involved.",
   "_sources": "Contact (Dan Monti, Lead Mentor, montid@rainbowschools.ca): images/Contacts.jpg, supplied by the team. The sponsorship package has no contact email. Grade 9 EDIT start: package p.5. Ways to help: package p.11.",
   "_todo": "TODO: if the program gets a general email address, replace contact.email below. TODO: link 'Join as a student' to the real sign-up/course page once it exists.",
   "contact": {
@@ -576,7 +576,7 @@
   "options": [
    {
     "title": "Join as a student",
-    "line": "Start in Grade 9 EDIT at Lo-Ellen Park, then grow into FTC and FRC 4069.",
+    "line": "Start in Grade 9 EDIT at Lo-Ellen Park, then move up to FTC and FRC 4069.",
     "cta": "Ask about joining",
     "subject": "Joining Lo-Ellen Robotics"
    },
@@ -588,7 +588,7 @@
    },
    {
     "title": "Mentor or come back as alumni",
-    "line": "Share your time and expertise with students in the shop and at events.",
+    "line": "Help students in the shop and at events.",
     "cta": "Ask about mentoring",
     "subject": "Mentoring with Lo-Ellen Robotics"
    }

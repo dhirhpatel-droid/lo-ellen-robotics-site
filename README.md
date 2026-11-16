@@ -1,6 +1,9 @@
 # Lo-Ellen Robotics website
 
-Built with [Astro](https://astro.build). Phase 1: nav, footer, hero, Who we are, What we do.
+Built with [Astro](https://astro.build). Five pages: home, FRC 4069, FTC, EDIT and Our story.
+
+Working on this with Claude? The project rules (facts, wording, layout, how to check your
+work, publishing) are in [CLAUDE.md](CLAUDE.md).
 
 ## Run it on your computer
 
@@ -16,6 +19,8 @@ npm run dev      # then open http://localhost:4321
 | To change… | Edit |
 |---|---|
 | Homepage text, numbers, photo choices, alt text | `src/data/home.json` |
+| FRC 4069, FTC, EDIT and Our story page text | `src/data/frc.json`, `ftc.json` + `ftc-teams.json`, `edit.json`, `story.json` |
+| Sponsor logos and tiers | `src/data/home.json` (`partners.sponsors`), files in `src/assets/logos/sponsors/` |
 | Nav links, footer, email, Instagram | `src/data/site.json` |
 | Colours, fonts, spacing | the top of `src/styles/global.css` |
 | A section's layout | `src/components/` (one file per section) |

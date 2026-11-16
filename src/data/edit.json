@@ -3,7 +3,7 @@
   "_photo_help": "To add or swap a photo: put the file in src/assets/photos/, then change 'file' (and 'alt' + 'caption') below. To fill an empty spot, replace null with { \"file\": \"...\", \"alt\": \"...\" }. Spots with photo: null show a plain 'Photo coming soon' block and are marked TODO while you run npm run dev.",
 
   "hero": {
-    "heading": "Engineering starts before the competition.",
+    "heading": "Grade 9 is where it starts.",
     "detail": "The Grade 9 class: Engineering, Design, and Innovative Technology",
     "body": "EDIT is the Grade 9 class where most Lo-Ellen Robotics students start. Before anyone drives a robot at an event, they learn to design, wire and build one here.",
     "photo": {
@@ -19,7 +19,7 @@
       "EDIT stands for Engineering, Design, and Innovative Technology. In Grade 9 you learn CAD, 3D printing and wiring by building your first robot from a kit.",
       "EDIT grew out of FRC 4069, and it's where students get ready for our FTC teams in Grade 10 and FRC 4069 after that. The class works in the EDIT Lab, which has computers for CAD, 3D printers and CNC machines. Team 4069 and other FIRST teams from across Northern Ontario use the lab too."
     ],
-    "compassIntro": "The four letters are also the program's compass:",
+    "compassIntro": "The four letters also make up the EDIT compass, the program's four goals:",
     "compass": [
       { "letter": "E", "line": "expand STEM Education in the North" },
       { "letter": "D", "line": "increase Diversity and equity within STEM" },
@@ -54,10 +54,10 @@
         }
       },
       {
-        "caption": "Finished mini robots on the bench: motors, wheels and a controller board, all wired by students.",
+        "caption": "Using a drill in the hallway, on a strip of field carpet.",
         "photo": {
-          "file": "22-edit-students-mini-robot-bench.jpg",
-          "alt": "Two Grade 9 students at a workbench assembling small robot kits, with chassis parts and wiring laid out in front of them."
+          "file": "79-edit-hallway-build.jpg",
+          "alt": "Two students kneeling on green field carpet in a school hallway, one drilling into a grey plastic tote."
         }
       },
       {
@@ -76,10 +76,10 @@
         "_todo": "TODO: add a photo of a 3D printer running or a printed part from the Grade 9 class."
       },
       {
-        "caption": "Using a drill in the hallway, on a strip of field carpet.",
+        "caption": "Finished mini robots on the bench: motors, wheels and a controller board, all wired by students.",
         "photo": {
-          "file": "79-edit-hallway-build.jpg",
-          "alt": "Two students kneeling on green field carpet in a school hallway, one drilling into a grey plastic tote."
+          "file": "22-edit-students-mini-robot-bench.jpg",
+          "alt": "Two Grade 9 students at a workbench assembling small robot kits, with chassis parts and wiring laid out in front of them."
         }
       },
       {

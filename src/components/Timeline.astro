@@ -76,7 +76,8 @@ const byEvent = (awards: { name: string; event: string }[]) => {
 
 <style>
   .story {
-    padding-block: var(--space-l) var(--space-2xl);
+    /* Less padding under the track: short stops already leave open space below them. */
+    padding-block: var(--space-l) var(--space-xl);
     background: var(--field-black);
     color: var(--paper);
     overflow: hidden;
