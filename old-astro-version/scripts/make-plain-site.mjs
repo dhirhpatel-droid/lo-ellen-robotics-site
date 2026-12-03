@@ -1,3 +1,5 @@
+// HISTORY ONLY: the real site is ../website/, edited by hand. This writes to old-astro-version/plain-site/
+// and must never be copied over website/ (it would wipe every hand edit).
 // Makes the plain HTML/CSS/JS copy of the site in plain-site/ (the folder that goes on the FTP server).
 // Run: node scripts/make-plain-site.mjs
 //

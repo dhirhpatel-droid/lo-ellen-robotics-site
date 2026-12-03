@@ -3,61 +3,68 @@
 Read this whole file before changing anything. It records what the team has decided, so
 you can keep working the same way without re-asking.
 
+> **The site is `website/`: plain HTML, CSS and JS, edited by hand (since Dec 3 2026).**
+> Make every change there. `old-astro-version/` is the Astro code the site was first built
+> with; it is history only and changing it does not change the site. Never re-run its
+> converter (`old-astro-version/scripts/make-plain-site.mjs`) to rebuild `website/`: that
+> would wipe every hand edit. Rules below that name Astro files explain *why* a layout is
+> the way it is; apply the same rules to the HTML/CSS in `website/`.
+
 ## The project and the person you're helping
 
 - This is the website for Lo-Ellen Robotics, the student robotics program at Lo-Ellen Park
   Secondary School in Sudbury, Ontario: Grade 9 EDIT → FTC teams → FRC Team 4069.
 - The user is a student on the team and **new to coding**. Explain what you did in plain
-  language, say how to see it (refresh `http://localhost:4321`), and avoid jargon.
+  language, say how to see it (open the page from `website/` in the browser), and avoid jargon.
 - The lead mentor is Dan Monti. Facts, photos and sponsor details that aren't confirmed go
   to him through the user.
 - The user likes the current design. **Do not redesign.** Improve what is there in small steps.
 
 ## Commands
 
+There is no build step. To look at the site, serve `website/` with any static server, e.g.
+
 ```sh
-npm run build      # builds the site into dist/ (about 10 seconds)
-npm run preview    # serves dist/ at http://localhost:4321
-npm run dev        # live-reloading dev server, also on 4321
+python3 -m http.server 4340 --directory website   # then open http://localhost:4340
 ```
 
-- A preview server is often already running on port 4321 and keeps serving `dist/`. After
-  `npm run build`, just reload the page. Starting a second one fails with "Another astro
-  preview server is already running".
-- **Never run `astro check`.** The checker isn't installed and the command hangs waiting
-  for input. `npm run build` is the check.
-- There are no tests. Verification is building and looking (see "How to verify").
+Links are relative (`frc-4069.html`, `images/...`), so the site works in any folder,
+including `/loellenrobotics/` on the live server. Keep them relative.
 
-## Where things are
+## Where things are (in `website/`)
 
 | What | Where |
 |---|---|
-| Pages | `src/pages/index.astro` (home), `frc-4069.astro`, `ftc.astro`, `edit.astro`, `our-story.astro`, `sponsors.astro` |
-| Homepage sections, one file each | `src/components/` (`Hero`, `WhoWeAre`, `WhatWeDo`, `Growth`, `BuildTeaser`, `Beyond`, `StoryTeaser`, `Partners`, `Join`) |
-| Shared pieces | `Nav`, `Footer`, `BackLink`, `Photo`, `Chevron`, `Stats`, `Build` (role picker), `Timeline`, `TeamCard`, `EditBuild`, `EditPath` |
-| Sponsor logos by tier | `SponsorWall.astro` (every tier on `/sponsors`; the homepage shows only the Title tier with `only={['Title']}`) |
-| Logos you can click to enlarge | `LogoTile.astro` (one logo + name) and `LogoViewer.astro` (the full-size dialog, included once in `src/layouts/Base.astro`) |
-| All text and photo choices | `src/data/home.json`, `site.json` (nav, footer), `frc.json`, `ftc.json`, `ftc-teams.json`, `edit.json`, `story.json` (timeline + robot list), `sponsors.json` (sponsors page text; logos and tiers stay in `home.json` → `partners.sponsors`) |
-| Photos used on the site | `src/assets/photos/` (referenced by file name from the data files) |
-| Logos | `src/assets/logos/sponsors/`, `src/assets/logos/programs/` |
-| Colours, fonts, spacing | the tokens at the top of `src/styles/global.css` |
-| Small scripts | `src/lib/motion.ts` (count-up numbers), `tabs.ts` (tab panels), `photos.ts` (`getPhoto`) |
-| Not part of the site | `images/` (original photos), `screenshots/`, `old-site-backup/` (all git-ignored) |
+| Pages | `index.html` (home), `frc-4069.html`, `ftc.html`, `edit.html`, `our-story.html`, `sponsors.html` |
+| Every style | `css/style.css`. Colour, type and spacing tokens are in `:root` at the top. Each section's styles start with a `/* ======== name ======== */` comment |
+| Every script | `js/site.js` (menu, tabs, timeline arrows, logo viewer, count-ups, hero slideshow, EDIT video). Each part checks its section exists, so one file serves every page |
+| Photos | `images/photos/` |
+| Logos | `images/sponsors/`, `images/programs/`, site logo and the » chevron mask in `images/` |
+| Fonts, video | `fonts/`, `video/` |
+| Help for the next student | `README.txt`; update log at the top of `index.html` |
+| Not part of the site | `/images/` at the repo root (original photos and the sponsorship package), `screenshots/`, `old-site-backup/` (all git-ignored), `old-astro-version/` |
 
-To change text, edit the data file, not the component. Keys starting with `_` (`_sources`,
-`_help`, `_todo`) are notes for people and are never shown on the site.
-
-**When editing a JSON data file, change only the lines you mean to.** Do not load and
-re-save the whole file with a script: several files are hand-formatted and a re-save
-rewrites hundreds of lines.
+- Classes like `in-hero`, `in-sponsor-wall` tie an element to its section's styles in
+  `style.css`. Keep them when copying HTML; a new element in a section needs that class
+  too.
+- The nav and footer are repeated in every page. Change them in all six files.
+- Sponsors: the Sponsors page has every tier; the homepage shows only the Title tier and a
+  "See all N sponsors" link with the count written in. Update both when sponsors change.
+  The tier count next to each tier name is written in by hand too.
+- Photos keep their `width`/`height` attributes (the real pixel size) so the layout
+  doesn't jump. Some photos also have `srcset="... 2000w" sizes="..."`: keep it, a few
+  layouts size the photo from it.
+- Where a fact came from used to be recorded in `_sources` keys in
+  `old-astro-version/src/data/*.json`; look there for the sources of existing text. For new
+  facts, add an HTML comment next to the text: `<!-- Source: ... -->`.
 
 ## Content rules
 
 - **Verified facts only.** Sources, in order: the 2026 sponsorship package
   (`images/Lo-Ellen Robotics - Sponsorship Package 2026.pdf`), the verified list in
-  `PHASE-1-PROMPT.md`, The Blue Alliance for FRC 4069 results, and things the user confirms
-  in chat. Record where a fact came from in the nearest `_sources` key.
-- If something isn't confirmed, leave a `_todo` and tell the user. Never invent a number,
+  `old-astro-version/PHASE-1-PROMPT.md`, The Blue Alliance for FRC 4069 results, and things the user confirms
+  in chat. Record where a fact came from in an HTML comment next to it.
+- If something isn't confirmed, leave a `<!-- TODO: ... -->` comment and tell the user. Never invent a number,
   date, award, name or sponsor tier.
 - **No student names.** The mentor's name is fine.
 - Every photo needs real alt text describing what is visible. Captions say what is
@@ -114,8 +121,8 @@ them with these rules, in this order. Do not add content or decoration to fill s
    `2fr 1fr`, the photo row under it is `2fr 1fr` too, so edges line up
    (see `WhoWeAre.astro`).
 3. **Photos side by side get the same height through their shapes.** Give each figure
-   `flex: var(--r) 1 0` where `--r` is the photo's width ÷ height, computed with
-   `getPhoto(file)` from `src/lib/photos.ts`. They fill the row at one height with nothing
+   `flex: var(--r) 1 0` where `--r` is the photo's width ÷ height, written on the figure
+   as `style="--r: 1.5"` (use the photo's real width and height). They fill the row at one height with nothing
    cropped (see the history rows in `ftc.astro` and `.pair` in `frc-4069.astro`).
 4. **A big photo next to a stack of small ones:** choose column widths so the heights come
    out equal, then pin the last text block to the bottom with `margin-top: auto`
@@ -135,8 +142,9 @@ them with these rules, in this order. Do not add content or decoration to fill s
 
 ## How to verify (do this every time, before saying it's done)
 
-1. `npm run build` must finish without errors.
-2. Open the page at `http://localhost:4321` and check **390px, 1024px and 1440px** wide.
+1. Serve `website/` (see Commands) and check the browser console has no errors and no
+   file fails to load (404).
+2. Open the page and check **390px, 1024px and 1440px** wide.
 3. **Measure, don't eyeball.** In the browser console compare edges with
    `el.getBoundingClientRect()` (tops, bottoms, lefts). "Lines up" means within 2px.
 4. On phones, `document.documentElement.scrollWidth` must equal the window width (no
@@ -157,29 +165,21 @@ them with these rules, in this order. Do not add content or decoration to fill s
   other GitHub account.
 - **Commit and push only when the user asks.** They work on `main`.
 - Don't commit `.claude/launch.json` or `.impeccable/`.
-- The live site at loellenrobotics.ca is still the **old** site, on a shared web host
+- The live site is on a shared web host
   reached by FTP. The login only reaches the `/loellenrobotics/` folder, so the site lives
   at `loellenrobotics.ca/loellenrobotics/`.
 - **Never write the FTP password anywhere** (repo, notes, chat), and never log in to the
   FTP server yourself. The user does that in FileZilla.
 - Backups of the old site: `~/Documents/loellen-old-site-server-backup/` (full server copy)
   and `old-site-backup/` in this folder (the public page). Don't delete either.
-- Agreed plan for publishing: the user uploads with FileZilla (that is the live site) and
-  pushes the same files to GitHub by hand, as history. No automatic GitHub → FTP deploys,
+- Publishing: the user uploads the *contents* of `website/` with FileZilla into
+  `/loellenrobotics/` (that is the live site) and pushes the same change to GitHub, as history. No automatic GitHub → FTP deploys,
   because they would overwrite edits made directly over FTP.
 
 ## Agreed but not done yet
 
-- **Plain HTML copy: built, waiting for the user to look it over (Dec 3 2026).**
-  `plain-site/` is the plain HTML/CSS/JS version for FileZilla (one `.html` per page,
-  `css/style.css`, `js/site.js`, `images/`, relative links, update log in `index.html`,
-  `README.txt`). It is made by `node scripts/make-plain-site.mjs`, which builds with
-  `astro.plain.config.mjs` and converts the result. Running it **replaces everything in
-  `plain-site/`**, so once anyone edits `plain-site/` by hand, stop running the script.
-  Checked: every element on all 6 pages is in the same place as the Astro site at 390,
-  1024 and 1440px; every link and image loads; menu, tabs, logo viewer, count-ups and video
-  work; works inside a `/loellenrobotics/` folder. Still to decide with the user: whether
-  `plain-site/` becomes the only copy people edit (Astro kept only as history).
+- First upload of `website/` to the server (the user does it in FileZilla). Until then
+  loellenrobotics.ca still shows the old site.
 - Waiting on the user or Mr. Monti:
   the full name of the Platinum sponsor shown as "EM", whether CCM Group, J&J Minerals and
   Hard-Line (on the old site) are still sponsors, photos for three FTC teams, a 3D-printing

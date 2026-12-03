@@ -1,38 +1,39 @@
 # Lo-Ellen Robotics website
 
-Built with [Astro](https://astro.build). Five pages: home, FRC 4069, FTC, EDIT and Our story.
+The website for Lo-Ellen Robotics (Lo-Ellen Park Secondary School, Sudbury): Grade 9 EDIT,
+the FTC teams and FRC Team 4069. Live at loellenrobotics.ca/loellenrobotics/.
 
-Working on this with Claude? The project rules (facts, wording, layout, how to check your
-work, publishing) are in [CLAUDE.md](CLAUDE.md).
+## The site is the `website/` folder
 
-## Run it on your computer
+`website/` is plain HTML, CSS and JavaScript. There is nothing to install and no build step.
 
-```sh
-npm install      # first time only
-npm run dev      # then open http://localhost:4321
-```
+1. Open a file from `website/` in any text editor (VS Code, Notepad, TextEdit in plain-text mode).
+2. Change it and save.
+3. Upload the changed file with FileZilla into the `/loellenrobotics/` folder on the server.
+   That is the live site.
+4. Upload the same change to this GitHub repository, so there is a history of every change.
+5. Add a line to the update log at the top of `website/index.html`.
 
-`npm run build` makes the finished site in `dist/`. `npm run preview` shows that build.
+`website/README.txt` explains how to change text, swap a photo and add a sponsor.
 
-## Where things live
-
-| To change… | Edit |
+| File | What it is |
 |---|---|
-| Homepage text, numbers, photo choices, alt text | `src/data/home.json` |
-| FRC 4069, FTC, EDIT and Our story page text | `src/data/frc.json`, `ftc.json` + `ftc-teams.json`, `edit.json`, `story.json` |
-| Sponsor logos and tiers | `src/data/home.json` (`partners.sponsors`), files in `src/assets/logos/sponsors/` |
-| Nav links, footer, email, Instagram | `src/data/site.json` |
-| Colours, fonts, spacing | the top of `src/styles/global.css` |
-| A section's layout | `src/components/` (one file per section) |
-| Photos | put the file in `src/assets/photos/`, then use its file name in the data file |
-| Logos | `src/assets/logos/` (originals extracted from the sponsorship package are in `images/logos/`) |
-| Brand font (Neuropol) | `src/fonts/neuropol.woff2`, made from `fonts/Neuropol.otf` (CC0, free to use). Only for the 4069 mark and short brand labels, never paragraphs |
+| `website/index.html` | homepage |
+| `website/frc-4069.html`, `ftc.html`, `edit.html`, `our-story.html`, `sponsors.html` | the other pages |
+| `website/css/style.css` | every style; colours, fonts and spacing are at the top |
+| `website/js/site.js` | every script (menu, tabs, timeline arrows, logo viewer) |
+| `website/images/` | photos and logos |
 
-Photos are resized and converted to AVIF/WebP automatically. Only photos a page actually uses are included.
-The original full set of photos is in `images/` and is not part of the site.
+## Other folders
+
+- `old-astro-version/` is the code the site was first built with (Astro). It is kept as
+  history only. **Changing it does not change the site.**
+- `CLAUDE.md` holds the team's rules for the site (facts, wording, photos, layout), written
+  for Claude but useful for anyone.
 
 ## Rules
 
-- Facts come from the 2026 sponsorship package first, then the verified list. Only publish verified facts. If something isn't confirmed, leave a `TODO` instead.
-- Every photo needs real alt text that describes what's happening.
-- Never put text, the » chevron or any graphic over people's faces.
+- Only facts we can check. No student names.
+- Every photo needs real alt text, and everyone in a published photo needs a signed RDSB
+  media permission form. Ask the lead mentor.
+- Don't crop photos of people or robots.

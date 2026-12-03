@@ -47,5 +47,5 @@ RULES THE TEAM AGREED ON
   - Classes like "in-hero" in the HTML connect each part to its styles in css/style.css.
     Keep them when you copy a piece of HTML.
 
-The site's original source (an Astro project) is on GitHub. Use it only if you want to
-make big changes; for everyday edits, this folder is all you need.
+This folder is the whole site. The code it was first built with is kept on GitHub in
+old-astro-version/ as history only: changing that does not change the site.
