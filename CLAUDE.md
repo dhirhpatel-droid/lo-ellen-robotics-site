@@ -170,11 +170,16 @@ them with these rules, in this order. Do not add content or decoration to fill s
 
 ## Agreed but not done yet
 
-- **Convert the site to plain HTML/CSS/JS** that a future student can edit straight over
-  FTP with no build step: one `.html` per page, `css/style.css`, `js/site.js`, images in
-  readable folders, relative links (so it works inside `/loellenrobotics/`), an update-log
-  comment at the top of `index.html`, and a `README.txt` for the next student. Ask the
-  user before starting; it touches every file.
+- **Plain HTML copy: built, waiting for the user to look it over (Dec 3 2026).**
+  `plain-site/` is the plain HTML/CSS/JS version for FileZilla (one `.html` per page,
+  `css/style.css`, `js/site.js`, `images/`, relative links, update log in `index.html`,
+  `README.txt`). It is made by `node scripts/make-plain-site.mjs`, which builds with
+  `astro.plain.config.mjs` and converts the result. Running it **replaces everything in
+  `plain-site/`**, so once anyone edits `plain-site/` by hand, stop running the script.
+  Checked: every element on all 6 pages is in the same place as the Astro site at 390,
+  1024 and 1440px; every link and image loads; menu, tabs, logo viewer, count-ups and video
+  work; works inside a `/loellenrobotics/` folder. Still to decide with the user: whether
+  `plain-site/` becomes the only copy people edit (Astro kept only as history).
 - Waiting on the user or Mr. Monti:
   the full name of the Platinum sponsor shown as "EM", whether CCM Group, J&J Minerals and
   Hard-Line (on the old site) are still sponsors, photos for three FTC teams, a 3D-printing

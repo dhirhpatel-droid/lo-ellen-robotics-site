@@ -6,7 +6,7 @@ interface Props {
   overHero?: boolean;
 }
 const { overHero = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '');
 ---
 <header class="site-header" data-over-hero={overHero ? '' : undefined} data-solid={overHero ? undefined : ''}>
   <div class="bar wrap">

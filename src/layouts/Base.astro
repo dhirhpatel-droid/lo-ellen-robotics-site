@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description = site.description, overHero = false } = Astro.props;
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const isHome = ['/', '', '/index.html', '/index'].includes(Astro.url.pathname);
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Lo-Ellen Park Secondary School, Sudbury`;
 ---
 <!doctype html>

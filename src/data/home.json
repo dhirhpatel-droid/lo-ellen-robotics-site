@@ -493,6 +493,21 @@
       {
        "name": "Laurentian University",
        "file": "laurentian-university.png"
+      },
+      {
+       "_note": "From the team's FTC sponsor list for 2026–27 (Dec 3 2026); tier by amount using the sponsorship package tiers. Listed as 'Tricia Immigration'; the logo says TRICA.",
+       "name": "Trica Immigration",
+       "file": "trica-immigration.png"
+      },
+      {
+       "_note": "Moved from Bronze to Silver: gave $1,000 to an FTC team in 2026–27 (team's FTC sponsor list); the user confirmed (Dec 3 2026).",
+       "name": "Sudbury Credit Union",
+       "file": "sudbury-credit-union.png"
+      },
+      {
+       "_note": "Moved from Bronze to Silver: gave $1,000 to an FTC team in 2026–27 (team's FTC sponsor list); the user confirmed (Dec 3 2026).",
+       "name": "North Engineering",
+       "file": "north-engineering.png"
       }
      ]
     },
@@ -506,10 +521,6 @@
       {
        "name": "Minax",
        "file": "minax.png"
-      },
-      {
-       "name": "Sudbury Credit Union",
-       "file": "sudbury-credit-union.png"
       },
       {
        "name": "Agilis Networks",
@@ -528,10 +539,6 @@
        "file": "snolab.png"
       },
       {
-       "name": "North Engineering",
-       "file": "north-engineering.png"
-      },
-      {
        "name": "ASA Alloys",
        "file": "asa-alloys.png"
       },
@@ -547,6 +554,31 @@
        "_note": "KeyShot's file was named 33.png with no tier; the user asked for it to go in Bronze (Dec 3 2026).",
        "name": "KeyShot",
        "file": "keyshot.png"
+      },
+      {
+       "_note": "From the team's FTC sponsor list for 2026–27 (Dec 3 2026); tier by amount using the sponsorship package tiers.",
+       "name": "D&D Pressure Washing Inc.",
+       "file": "dd-pressure-washing.png"
+      },
+      {
+       "name": "Pelto Consulting",
+       "file": "pelto-consulting.png"
+      },
+      {
+       "name": "Toromont Cat",
+       "file": "toromont-cat.png"
+      },
+      {
+       "name": "Blade Energy Partners",
+       "file": "blade-energy-partners.png"
+      },
+      {
+       "name": "Eddie's Restaurant",
+       "file": "eddies-restaurant.png"
+      },
+      {
+       "name": "Goodfit Mortgage",
+       "file": "goodfit-mortgage.png"
       }
      ]
     }

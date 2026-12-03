@@ -2,7 +2,7 @@
   "label": "Our story",
   "heading": "It started with two students.",
   "intro": "Lo-Ellen Robotics started in 2012 with two students and one FRC team. Fifteen seasons later, every robot has a name, and six of them have qualified for the FIRST Championship, also called Worlds.",
-  "_sources": "Robot names and event cities: team robot poster (photo 16). Awards, event wins and cancelled 2020 events: The Blue Alliance, thebluealliance.com/team/4069/history (checked Oct 9, 2026). 2021 online season: confirmed by the team. Totals (15 seasons, 48 events, 32 awards): FIRST, as of 2026 (verified list). Worlds: qualified 6 times; attended 2012, 2013, 2014 (St. Louis), 2023 and 2025 (Houston); qualified in 2026 but did not attend (confirmed by the team, Oct 13 2026). 4 FLL teams: sponsorship package p.5. Six FTC teams compete in 2025–26 (the package's 8 includes two teams not running this year): confirmed by the team (Oct 2026). Dean's List students are not named (student names not yet approved). Do not caption photo 31 as the founders.",
+  "_sources": "Robot names and event cities: team robot poster (photo 16). Awards, event wins and cancelled 2020 events: The Blue Alliance, thebluealliance.com/team/4069/history (checked Oct 9, 2026). 2021 online season: confirmed by the team. Totals (15 seasons, 48 events, 32 awards): FIRST, as of 2026 (verified list). Worlds: qualified 6 times; attended 2012, 2013, 2014 (St. Louis), 2023 and 2025 (Houston); qualified in 2026 but did not attend (confirmed by the team, Oct 13 2026). 4 FLL teams: sponsorship package p.5. Six FTC teams compete in 2025–26 (the package's 8 includes two teams not running this year): confirmed by the team (Oct 2026). Dean's List students are not named (student names not yet approved). Do not caption photo 31 as the founders. Robot photos for 2017, 2018, 2019, 2023, 2024 and 2025: uploaded by the team to The Blue Alliance (thebluealliance.com/team/4069/<year>, media section), added Dec 3 2026; the user confirmed the team has permission to use them. 2024 events (Centennial College, North Bay, Ontario Provincial Championship): The Blue Alliance 2024 page.",
   "stops": [
     {
       "year": "2012",
@@ -133,6 +133,11 @@
       "title": "Polydeuces",
       "robot": "Polydeuces",
       "body": "Competes in Oshawa and North Bay.",
+      "photo": {
+        "file": "91-frc-2017-robot-polydeuces.jpg",
+        "alt": "Polydeuces, team 4069's 2017 robot, on the field with red 4069 bumpers, a silver frame with rows of black rollers and a yellow ball inside.",
+        "caption": "Polydeuces, the 2017 robot, on the field."
+      },
       "awards": [
         {
           "name": "Entrepreneurship Award",
@@ -148,13 +153,23 @@
       "year": "2018",
       "title": "Ontario District Championship",
       "robot": "Telesto",
-      "body": "Telesto takes the team to the Ontario District Championship in Mississauga."
+      "body": "Telesto takes the team to the Ontario District Championship in Mississauga.",
+      "photo": {
+        "file": "92-frc-2018-robot-telesto.jpg",
+        "alt": "Telesto, team 4069's 2018 robot, with red 4069 bumpers and its tall lift raised next to a purple field structure, in an arena with spectators in the stands.",
+        "caption": "Telesto, the 2018 robot, on the field during a match."
+      }
     },
     {
       "year": "2019",
       "title": "Ontario District Championship",
       "robot": "Tethys",
       "body": "Back at the Ontario District Championship with Tethys.",
+      "photo": {
+        "file": "93-frc-2019-robot-tethys.jpg",
+        "alt": "Tethys, team 4069's 2019 robot, tipped back against a white brick wall, showing its blue 4069 bumper, aluminum frame and wiring, with a game controller beside it.",
+        "caption": "Tethys, the 2019 robot."
+      },
       "awards": [
         {
           "name": "Entrepreneurship Award",
@@ -205,6 +220,16 @@
     },
     {
       "year": "2023",
+      "title": "Albiorix",
+      "body": "The 2023 robot, built for the game CHARGED UP.",
+      "photo": {
+        "file": "94-frc-2023-robot-albiorix.jpg",
+        "alt": "Albiorix, team 4069's 2023 robot, with red 4069 bumpers on the field, its long arm holding a yellow cone up high, purple cubes nearby.",
+        "caption": "Albiorix, the 2023 robot, on the field."
+      }
+    },
+    {
+      "year": "2023",
       "title": "FIRST Championship",
       "place": "Houston",
       "champs": true,
@@ -225,6 +250,16 @@
           "event": "North Bay District Event"
         }
       ]
+    },
+    {
+      "year": "2024",
+      "title": "Epimetheus",
+      "body": "The 2024 robot. It competes at Centennial College, North Bay and the Ontario Provincial Championship.",
+      "photo": {
+        "file": "95-frc-2024-robot-epimetheus.jpg",
+        "alt": "Epimetheus, team 4069's 2024 robot, with blue 4069 bumpers on the field beside another team's robot, an orange ring flying through the air above them.",
+        "caption": "Epimetheus, the 2024 robot, during a match."
+      }
     },
     {
       "year": "2024",
@@ -254,6 +289,11 @@
       "champs": true,
       "robot": "Enceladus",
       "body": "Wins Engineering Inspiration at the Ontario Provincial Championship and qualifies for the FIRST Championship. Lo-Ellen becomes the first Canadian team from northern Ontario to qualify for both the FRC and FTC world championships in the same year.",
+      "photo": {
+        "file": "96-frc-2025-robot-enceladus.jpg",
+        "alt": "Enceladus, team 4069's 2025 robot, with blue 4069 bumpers on the field, a tall frame with a gripper on top, beside purple pipe structures holding green balls, with other robots and a FIRST banner behind.",
+        "caption": "Enceladus, the 2025 robot, on the field."
+      },
       "awards": [
         {
           "name": "District Engineering Inspiration Award",
