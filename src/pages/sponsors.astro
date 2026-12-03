@@ -1,0 +1,120 @@
+---
+// Sponsors page: every sponsor's logo by tier, then how partners help and who to contact.
+// Page text: src/data/sponsors.json. Logos and tiers: src/data/home.json (partners.sponsors).
+import Base from '../layouts/Base.astro';
+import SponsorWall from '../components/SponsorWall.astro';
+import Chevron from '../components/Chevron.astro';
+import sponsors from '../data/sponsors.json';
+import home from '../data/home.json';
+
+const { help, helpHeading } = home.partners;
+const contact = home.join.contact;
+const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(sponsors.sponsor.subject)}`;
+---
+<Base title="Sponsors" description={sponsors.intro}>
+  <section class="sponsors-page on-paper" aria-labelledby="sponsors-title">
+    <div class="wrap">
+      <header class="head">
+        <h1 id="sponsors-title">{sponsors.heading}</h1>
+        <p class="intro">{sponsors.intro}</p>
+        <p class="hint">{sponsors.hint}</p>
+      </header>
+
+      <SponsorWall />
+
+      <div class="bottom">
+        <div class="help">
+          <h2>{helpHeading}</h2>
+          <ul>
+            {help.map((h) => (
+              <li>
+                <p class="help-title">{h.title}</p>
+                <p>{h.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="ask">
+          <h2>{sponsors.sponsor.heading}</h2>
+          <p>{sponsors.sponsor.line}</p>
+          <a class="btn btn-primary" href={mailto}>{sponsors.sponsor.cta} <Chevron /></a>
+          <p class="contact">
+            {contact.name}, {contact.role}: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sponsors-page {
+    padding-block: var(--space-l) var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .head {
+    padding-bottom: var(--space-m);
+    border-bottom: 2px solid var(--ink);
+  }
+  h1 {
+    font-size: var(--step-4);
+    font-stretch: 92%;
+  }
+  .intro {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--text-paper);
+    font-size: var(--step-read);
+    line-height: 1.6;
+  }
+  .hint {
+    margin-top: var(--space-xs);
+    color: var(--text-paper);
+    font-size: var(--step--1);
+  }
+  .bottom {
+    display: grid;
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 2px solid var(--ink);
+  }
+  h2 {
+    font-size: var(--step-2);
+    font-stretch: 92%;
+  }
+  .help ul {
+    display: grid;
+    gap: var(--space-m);
+    margin: var(--space-m) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .help-title {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  .help li p:not(.help-title),
+  .ask p {
+    max-width: 40ch;
+    margin-top: var(--space-2xs);
+    color: var(--text-paper);
+    font-size: var(--step-0);
+    line-height: 1.5;
+  }
+  .ask .btn {
+    margin-top: var(--space-m);
+  }
+  .ask .contact {
+    margin-top: var(--space-s);
+    font-size: var(--step--1);
+  }
+  @media (min-width: 60rem) {
+    .bottom {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+  }
+</style>

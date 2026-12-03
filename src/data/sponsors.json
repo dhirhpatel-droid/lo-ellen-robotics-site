@@ -1,0 +1,12 @@
+{
+ "_help": "Text for the sponsors page (src/pages/sponsors.astro). The logos and tiers themselves are in src/data/home.json under partners.sponsors, so the homepage and this page always match.",
+ "heading": "Our sponsors",
+ "intro": "These businesses and organizations fund the program, donate services and materials, and give their time as mentors. They are listed by sponsorship tier.",
+ "hint": "Select a logo to see it full size.",
+ "sponsor": {
+  "heading": "Sponsor the program",
+  "line": "Fund materials and travel, donate services, or ask for our 2026 sponsorship package.",
+  "cta": "Ask about sponsoring",
+  "subject": "Sponsoring Lo-Ellen Robotics"
+ }
+}

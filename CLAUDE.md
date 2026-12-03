@@ -32,11 +32,12 @@ npm run dev        # live-reloading dev server, also on 4321
 
 | What | Where |
 |---|---|
-| Pages | `src/pages/index.astro` (home), `frc-4069.astro`, `ftc.astro`, `edit.astro`, `our-story.astro` |
+| Pages | `src/pages/index.astro` (home), `frc-4069.astro`, `ftc.astro`, `edit.astro`, `our-story.astro`, `sponsors.astro` |
 | Homepage sections, one file each | `src/components/` (`Hero`, `WhoWeAre`, `WhatWeDo`, `Growth`, `BuildTeaser`, `Beyond`, `StoryTeaser`, `Partners`, `Join`) |
 | Shared pieces | `Nav`, `Footer`, `BackLink`, `Photo`, `Chevron`, `Stats`, `Build` (role picker), `Timeline`, `TeamCard`, `EditBuild`, `EditPath` |
+| Sponsor logos by tier | `SponsorWall.astro` (every tier on `/sponsors`; the homepage shows only the Title tier with `only={['Title']}`) |
 | Logos you can click to enlarge | `LogoTile.astro` (one logo + name) and `LogoViewer.astro` (the full-size dialog, included once in `src/layouts/Base.astro`) |
-| All text and photo choices | `src/data/home.json`, `site.json` (nav, footer), `frc.json`, `ftc.json`, `ftc-teams.json`, `edit.json`, `story.json` (timeline + robot list) |
+| All text and photo choices | `src/data/home.json`, `site.json` (nav, footer), `frc.json`, `ftc.json`, `ftc-teams.json`, `edit.json`, `story.json` (timeline + robot list), `sponsors.json` (sponsors page text; logos and tiers stay in `home.json` → `partners.sponsors`) |
 | Photos used on the site | `src/assets/photos/` (referenced by file name from the data files) |
 | Logos | `src/assets/logos/sponsors/`, `src/assets/logos/programs/` |
 | Colours, fonts, spacing | the tokens at the top of `src/styles/global.css` |
@@ -174,7 +175,7 @@ them with these rules, in this order. Do not add content or decoration to fill s
   readable folders, relative links (so it works inside `/loellenrobotics/`), an update-log
   comment at the top of `index.html`, and a `README.txt` for the next student. Ask the
   user before starting; it touches every file.
-- Waiting on the user or Mr. Monti: KeyShot's sponsor tier (it sits under "Supporters"),
+- Waiting on the user or Mr. Monti:
   the full name of the Platinum sponsor shown as "EM", whether CCM Group, J&J Minerals and
   Hard-Line (on the old site) are still sponsors, photos for three FTC teams, a 3D-printing
   photo for the EDIT page, a sharper copy of the alumni graduation photo, and confirmation

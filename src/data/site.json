@@ -17,6 +17,10 @@
     {
       "label": "Our story",
       "href": "/our-story"
+    },
+    {
+      "label": "Sponsors",
+      "href": "/sponsors"
     }
   ],
   "footer": {

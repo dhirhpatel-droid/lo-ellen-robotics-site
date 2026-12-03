@@ -542,14 +542,9 @@
       {
        "name": "C & A Steel",
        "file": "c-and-a-steel.png"
-      }
-     ]
-    },
-    {
-     "_todo": "TODO: KeyShot's file was named 33.png, so its tier is unknown. Move it into the right tier above once confirmed.",
-     "name": "Supporters",
-     "logos": [
+      },
       {
+       "_note": "KeyShot's file was named 33.png with no tier; the user asked for it to go in Bronze (Dec 3 2026).",
        "name": "KeyShot",
        "file": "keyshot.png"
       }

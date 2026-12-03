@@ -1,0 +1,107 @@
+---
+// Sponsor logos by tier, labelled. Each logo opens full size (LogoViewer.astro).
+// Used on the sponsors page (every tier) and on the homepage (Title tier only).
+// The logos and tiers live in src/data/home.json under partners.sponsors.
+import type { ImageMetadata } from 'astro';
+import LogoTile from './LogoTile.astro';
+import home from '../data/home.json';
+
+interface Props {
+  /** Only show these tiers, e.g. ['Title']. Leave out to show every tier. */
+  only?: string[];
+}
+const { only } = Astro.props;
+const tiers = home.partners.sponsors.tiers.filter((t) => !only || only.includes(t.name));
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logos/sponsors/*', { eager: true });
+// Title sponsors get the biggest logos, then each tier steps down.
+const tileWidth: Record<string, number> = { Title: 320, Platinum: 240, Gold: 240 };
+const tierClass = (name: string) => (name === 'Title' ? 'tier-title' : tileWidth[name] ? 'tier-mid' : 'tier-small');
+---
+<div class="sponsor-wall" data-logo-group>
+  {tiers.map((t) => (
+    <section class={`tier ${tierClass(t.name)}`} aria-label={`${t.name} sponsors`}>
+      <h3 class="tier-name">
+        {t.name}
+        <span class="tier-count">{t.logos.length}</span>
+      </h3>
+      <ul>
+        {t.logos.map((l) => {
+          const src = logoFiles[`/src/assets/logos/sponsors/${l.file}`]?.default;
+          return src && (
+            <li>
+              <LogoTile src={src} name={l.name} note={`${t.name} sponsor`} width={tileWidth[t.name] ?? 180} />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  /* Tier name in a narrow left column, logos to the right, shrinking tier by tier */
+  .tier {
+    display: grid;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .tier:last-child {
+    border-bottom: 0;
+  }
+  .tier-name {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 750;
+    line-height: 1.1;
+  }
+  .tier-count {
+    color: var(--graphite);
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier ul {
+    display: grid;
+    gap: var(--space-m) var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(var(--cols-phone), minmax(0, 1fr));
+  }
+  .tier-title ul {
+    --cols-phone: 2;
+    --tile-min: 13rem;
+  }
+  .tier-mid ul {
+    --cols-phone: 2;
+    --tile-min: 9.5rem;
+  }
+  .tier-small ul {
+    --cols-phone: 3;
+    --tile-min: 7rem;
+  }
+  .tier-title .tier-name {
+    font-size: var(--step-2);
+  }
+  @media (min-width: 48rem) {
+    .tier ul {
+      grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .tier {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .tier-name {
+      flex-direction: column;
+      gap: var(--space-2xs);
+      padding-top: var(--space-2xs);
+    }
+  }
+</style>
